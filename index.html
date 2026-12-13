@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STRUTech — 플랜트 토목·철골 구조 설계</title>
+<meta name="description" content="스트루테크날로지는 발전·화공·Gas 플랜트의 토목·철골 구조 설계를 수행하는 엔지니어링 기업입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200;400;500;600;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1A15; --ink2:#13241D; --title:#222; --body:#666; --line:#D3DED8;
+  --paper:#F1F5F2; --gray:#EAF1EC; --brand:#22A06B; --brand-dk:#137A4F; --glow:#8FE3B8;
+  --hdr:110px; --wrap:1200px;
+  --en:'Space Grotesk',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hdr)}
+body{margin:0;font-family:'Noto Sans KR',sans-serif;font-size:16px;color:var(--body);background:#fff;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:var(--wrap);margin:0 auto;position:relative}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.grid-dark{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:32px 32px}
+.grid-light{background-image:linear-gradient(rgba(14,26,21,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(14,26,21,.05) 1px,transparent 1px);background-size:32px 32px}
+
+/* ───────── 0. HEADER ───────── */
+.hdr{position:fixed;inset:0 0 auto;height:var(--hdr);z-index:50;color:#fff;transition:background .25s,color .25s,box-shadow .25s}
+.hdr.solid,.hdr:hover{background:#fff;color:var(--title);box-shadow:0 1px 0 var(--line)}
+.hdr>.wrap{position:static}
+.hdr .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;width:220px}
+.logo svg.mark{width:40px;height:40px;flex:none}
+.logo .wm{display:flex;flex-direction:column;line-height:1}
+.logo .wm b{font-family:var(--en);font-size:22px;font-weight:700;letter-spacing:.02em}
+.logo .wm b i{font-style:normal;font-weight:400}
+.logo .wm small{font-size:11px;letter-spacing:.18em;opacity:.7;margin-top:5px}
+.gnb{display:flex;height:100%;margin:0;padding:0;list-style:none}
+.gnb>li{height:100%}
+.gnb>li>a{display:flex;align-items:center;height:100%;padding:0 19px;font-size:20px;position:relative}
+.gnb>li>a::after{content:"";position:absolute;left:19px;right:19px;bottom:0;height:3px;background:var(--brand);transform:scaleX(0);transition:transform .2s}
+.gnb>li:hover>a::after,.gnb>li:focus-within>a::after{transform:scaleX(1)}
+.util{display:flex;align-items:center;gap:14px;width:220px;justify-content:flex-end}
+.util .cta{background:var(--brand);color:var(--ink);font-weight:700;font-size:15px;padding:11px 18px}
+.util .lang{font-family:var(--en);font-size:14px;opacity:.8}
+.mega{position:absolute;left:0;right:0;top:var(--hdr);height:330px;background:#fff;color:var(--title);border-top:1px solid var(--line);box-shadow:0 20px 30px -20px rgba(0,0,0,.25);visibility:hidden;opacity:0;transform:translateY(-6px);transition:.2s}
+.gnb>li:hover .mega,.gnb>li:focus-within .mega{visibility:visible;opacity:1;transform:none}
+.mega .wrap{height:auto;display:grid;grid-template-columns:340px 1fr 310px;gap:40px;padding:50px 0}
+.mega h3{margin:0;font-size:40px;font-weight:800;color:var(--title)}
+.mega .m-desc{margin:14px 0 0;font-size:14px;line-height:1.7;color:var(--body)}
+.mega ul{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.mega ul a{display:flex;justify-content:space-between;padding:9px 28px;font-size:16px;color:#757575;max-width:340px}
+.mega ul a:hover{color:var(--brand-dk)}
+.mega ul a::after{content:"+";font-family:var(--en)}
+.banner{width:310px;height:210px;background:var(--ink);color:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.banner .b-body{flex:1;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:8px;position:relative;z-index:1}
+.banner .b-body p{margin:0;font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(--glow)}
+.banner .b-body strong{font-size:20px;line-height:1.4}
+.banner .b-go{height:44px;background:var(--brand);color:var(--ink);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:relative;z-index:1}
+.banner svg{position:absolute;right:-20px;top:-10px;width:200px;opacity:.12}
+.burger{display:none;width:44px;height:44px;background:none;border:0;color:inherit;padding:10px}
+.burger span{display:block;height:2px;background:currentColor;margin:5px 0;transition:.2s}
+.drawer{position:fixed;inset:0;z-index:60;background:var(--ink);color:#fff;padding:80px 24px 40px;overflow:auto;transform:translateX(100%);transition:transform .3s;visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.drawer .close{position:absolute;top:14px;right:16px;width:44px;height:44px;background:none;border:0;color:#fff;font-size:30px;line-height:1}
+.drawer details{border-bottom:1px solid rgba(255,255,255,.12)}
+.drawer summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:20px;font-weight:600}
+.drawer summary::-webkit-details-marker{display:none}
+.drawer summary::after{content:"+";font-family:var(--en);color:var(--brand);font-size:24px}
+.drawer details[open] summary::after{content:"−"}
+.drawer details a{display:block;padding:9px 0 9px 12px;color:#BFD3C9;font-size:16px}
+.drawer details div{padding-bottom:14px}
+.drawer .cta{display:block;text-align:center;margin-top:28px;background:var(--brand);color:var(--ink);font-weight:700;padding:16px}
+
+/* ───────── 1. HERO ───────── */
+.hero{height:570px;background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url(img/hero.jpg) center 60%/cover no-repeat}
+.hero .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 45%,rgba(14,26,21,.6),transparent 100%),linear-gradient(180deg,rgba(14,26,21,.6),rgba(14,26,21,.45) 45%,rgba(14,26,21,.8))}
+.hero .txt{position:relative;z-index:1;padding-top:200px;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hero .eyebrow{margin:0 0 18px;font-family:var(--en);font-size:15px;letter-spacing:.3em;color:var(--glow)}
+.hero h1{margin:0;font-size:55px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.hero .sub{margin:20px 0 0;font-size:18px;line-height:28px;color:#E4EEE8}
+.tabbar{position:relative;z-index:2;margin-top:-80px;height:80px;background:rgba(14,26,21,.55);backdrop-filter:blur(6px);border-top:1px solid rgba(255,255,255,.12)}
+.tabbar .wrap{display:flex;height:100%}
+.tabbar a{flex:1;display:flex;align-items:center;justify-content:center;color:#D3DED8;font-size:17px;border-right:1px solid rgba(255,255,255,.1);white-space:nowrap;transition:background .2s}
+.tabbar a:first-child{border-left:1px solid rgba(255,255,255,.1)}
+.tabbar a:hover,.tabbar a.on{background:var(--brand);color:var(--ink);font-weight:700}
+
+/* ───────── 공통 섹션 제목 ───────── */
+.sec-head{text-align:center;padding:100px 0 55px}
+.sec-head .en{margin:0 0 12px;font-family:var(--en);font-size:14px;letter-spacing:.25em;color:var(--brand-dk)}
+.sec-head h2{margin:0;font-size:42px;font-weight:800;color:var(--title);letter-spacing:-.02em;line-height:1.25}
+.slash{display:block;width:18px;height:26px;margin:18px auto 0;position:relative}
+.slash::before{content:"";position:absolute;left:50%;top:0;width:3px;height:100%;background:var(--brand);transform:translateX(-50%) skewX(-30deg)}
+.sec-head .desc{margin:24px auto 0;max-width:760px;font-size:18px;line-height:28px;color:var(--body)}
+.dark .sec-head h2,.dark .sec-head .desc{color:#fff}
+.dark .sec-head .en{color:var(--glow)}
+
+/* ───────── 2. INTRO ───────── */
+.intro{padding-bottom:110px}
+.intro .sec-head{padding:100px 0 70px}
+.intro-body{display:grid;grid-template-columns:600px 600px;min-height:640px}
+.intro-pic{position:relative;background:var(--ink);overflow:visible}
+.intro-pic .art{position:absolute;inset:0;overflow:hidden}
+.intro-pic .art img{width:100%;height:100%;object-fit:cover}
+.intro-pic .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(14,26,21,.75))}
+.intro-pic .tri{position:absolute;left:-28px;top:-28px;width:120px;height:120px;z-index:2}
+.intro-pic .cap{position:absolute;left:30px;bottom:28px;z-index:2;font-family:var(--en);font-size:13px;letter-spacing:.2em;color:#DCE8E1}
+.intro-txt{padding:100px 0 0 30px}
+.lead{margin:0 0 45px;font-size:30px;line-height:40px;font-weight:400;color:var(--title);letter-spacing:-.02em}
+.lead em{font-style:normal;color:var(--brand-dk);font-weight:600}
+.intro-txt p.b{margin:0 0 14px;font-size:18px;line-height:28px;color:var(--body)}
+
+/* ───────── 3. KEY FACTS ───────── */
+.facts{background:var(--ink2) url(img/facts.jpg) center/cover no-repeat;color:#fff;position:relative;overflow:hidden}
+.facts::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,21,.86),rgba(14,26,21,.78) 50%,rgba(14,26,21,.9))}
+.facts>*{position:relative}
+.facts-a{min-height:740px;padding-bottom:60px}
+.icons{display:grid;grid-template-columns:repeat(4,201px);gap:29px;justify-content:center;text-align:center}
+.icon-item .ico{height:115px;display:flex;align-items:center;justify-content:center}
+.icon-item .ico svg{width:80px;height:80px}
+.icon-item h3{margin:8px 0 10px;font-size:22px;font-weight:800;color:var(--glow)}
+.icon-item p{margin:0;font-size:22px;font-weight:600;line-height:1.45;color:#fff}
+.basis{text-align:right;font-size:18px;color:rgba(255,255,255,.75);margin:50px 0 0}
+.facts-b{min-height:335px;padding:80px 0 50px;border-top:1px solid rgba(255,255,255,.12)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.num-item+.num-item{border-left:1px solid rgba(255,255,255,.12)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-width:100px;height:37px;padding:0 16px;border:1px solid #fff;border-radius:40px;font-size:18px;color:#fff;margin-bottom:20px}
+.big{font-family:var(--en);font-size:80px;font-weight:600;line-height:1;color:#fff}
+.big small{font-family:'Noto Sans KR',sans-serif;font-size:31px;font-weight:600;margin-left:4px}
+
+/* ───────── SERVICES ───────── */
+.services{padding-bottom:110px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.svc{border:1px solid var(--line);padding:36px 32px 34px;background:#fff;position:relative;transition:border-color .2s,transform .2s}
+.svc:hover{border-color:var(--brand);transform:translateY(-4px)}
+.svc .no{font-family:var(--en);font-size:15px;color:var(--brand-dk);letter-spacing:.1em}
+.svc svg{width:52px;height:52px;margin:22px 0 20px}
+.svc h3{margin:0 0 10px;font-size:22px;font-weight:700;color:var(--title)}
+.svc p{margin:0;font-size:16px;line-height:26px;color:var(--body)}
+
+/* ───────── SECTORS ───────── */
+.sectors{background:var(--paper);padding-bottom:110px}
+.sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.sector{background:#fff;border:1px solid var(--line);overflow:hidden}
+.sector .pic{height:220px;background:var(--ink);position:relative}
+.sector .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.sector:hover .pic img{transform:scale(1.04)}
+.sector .pic{overflow:hidden}
+.sector .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,21,.55),transparent 45%)}
+.sector .pic span{position:absolute;z-index:1;left:24px;top:20px;font-family:var(--en);font-size:13px;letter-spacing:.2em;color:var(--glow)}
+.sector .bd{padding:28px 28px 32px}
+.sector h3{margin:0 0 10px;font-size:24px;font-weight:800;color:var(--title)}
+.sector p{margin:0;font-size:16px;line-height:26px}
+.regions{margin:40px 0 0;text-align:center;font-size:18px;color:var(--title)}
+.regions b{color:var(--brand-dk)}
+
+/* ───────── AUTOMATION ───────── */
+.auto{background:var(--ink);color:#fff;padding:0 0 110px}
+.auto-body{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.auto-txt .lead{color:#fff}
+.auto-txt .lead em{color:var(--glow)}
+.auto-txt p.b{margin:0 0 14px;font-size:18px;line-height:28px;color:#BFD3C9}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
+.steps li{display:flex;gap:14px;align-items:center;font-size:17px;color:#fff}
+.steps li span{font-family:var(--en);color:var(--brand);font-weight:700;width:28px}
+.console{background:#08110D;border:1px solid #24362E;font-family:var(--en);font-size:15px;line-height:2;color:#BFD3C9}
+.console .bar{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid #24362E}
+.console .bar i{width:10px;height:10px;border-radius:50%;background:#34493F}
+.console .bar i:first-child{background:var(--brand)}
+.console .out{padding:22px 26px 26px;min-height:300px}
+.console .out p{margin:0;opacity:0;transform:translateY(4px);transition:.35s}
+.console .out p.show{opacity:1;transform:none}
+.console .hl{color:var(--brand)}
+.console .ok{color:#C8F7DC}
+
+/* ───────── 4. CI ───────── */
+.ci{background:var(--gray);padding-bottom:150px}
+.ci .sec-head{padding:100px 0 80px}
+.ci-cards{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ci-card{background:#fff;border:1px solid #E0E2DE;height:296px;position:relative;display:flex;align-items:center;justify-content:center}
+.ci-card .lbl{position:absolute;left:20px;top:20px;font-size:22px;font-weight:600;color:var(--title)}
+.ci-card .lbl small{display:block;font-size:15px;font-weight:400;color:#999;margin-top:4px}
+.ci-card .sym{width:190px;height:148px}
+.ci-desc{margin:75px auto;max-width:820px;text-align:center;font-size:18px;line-height:28px}
+.ci-wide{grid-column:1/-1}
+.ci-wide .sig{width:620px;max-width:80%;height:auto}
+.dl{position:absolute;right:0;bottom:0;width:105px;height:76px;background:var(--ink);color:#fff;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px}
+.dl:hover{background:var(--brand);color:var(--ink)}
+.dl svg{width:20px;height:20px}
+.palette{display:flex;justify-content:center;gap:28px;margin-top:40px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--title)}
+.chip i{width:44px;height:44px;border:1px solid rgba(0,0,0,.08)}
+.chip span{font-family:var(--en);color:#999;display:block;font-size:13px}
+
+/* ───────── CONTACT ───────── */
+.contact{background:var(--brand);color:var(--ink)}
+.contact .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:90px 0}
+.contact h2{margin:0;font-size:42px;font-weight:800;line-height:1.3;letter-spacing:-.02em}
+.contact p{margin:16px 0 0;font-size:18px;line-height:28px}
+.contact a.mail{flex:none;background:var(--ink);color:#fff;font-weight:700;font-size:17px;padding:20px 32px;display:flex;gap:12px;align-items:center}
+.contact a.mail:hover{background:#000}
+.gap150{height:150px;background:#fff}
+
+/* ───────── 5. FOOTER ───────── */
+.ftr{background:#222;color:#999;padding:40px 0 44px}
+.ftr .wrap{display:grid;grid-template-columns:290px 1fr auto;gap:0}
+.ftr .logo{color:#8A8A8A;width:auto;align-self:start}
+.ftr .logo svg.mark{filter:grayscale(1);opacity:.75}
+.f-links{display:flex;flex-wrap:wrap;margin:0 0 6px;padding:0;list-style:none;font-size:16px}
+.f-links li+li::before{content:"·";margin:0 10px}
+.f-links a:hover{color:#fff}
+.f-links .bold{font-weight:800;color:#ccc}
+.f-info{margin:14px 0 0;font-size:15px;font-weight:200;line-height:26px}
+.f-info .sep{margin:0 10px;opacity:.5}
+.f-right{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.f-right select{width:160px;height:40px;background:#2c2c2c;color:#bbb;border:1px solid #444;padding:0 10px;font:inherit;font-size:14px}
+.f-right .top{width:42px;height:42px;border-radius:50%;border:1px solid #555;background:none;color:#bbb;font-family:var(--en);font-size:12px}
+.f-right .top:hover{border-color:var(--brand);color:var(--brand)}
+
+.ftr .credits{display:block}
+.credits{margin-top:28px;padding-top:18px;border-top:1px solid #333}
+.credits p{margin:0;font-size:12px;line-height:20px;color:#777}
+.credits a:hover{color:#bbb}
+
+/* 스크롤 등장 */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ───────── RESPONSIVE ───────── */
+@media (max-width:1240px){
+  .wrap{padding:0 24px}
+  .mega .wrap{padding:50px 24px}
+  .intro-body{grid-template-columns:1fr 1fr}
+  .gnb>li>a{padding:0 13px;font-size:18px}
+  .gnb>li>a::after{left:13px;right:13px}
+  .logo,.util{width:auto}
+}
+@media (max-width:1024px){
+  :root{--hdr:68px}
+  .gnb,.util .lang,.util .cta{display:none}
+  .burger{display:block}
+  .hdr{background:rgba(14,26,21,.9);color:#fff;backdrop-filter:blur(6px)}
+  .hdr.solid,.hdr:hover{background:#fff;color:var(--title)}
+  .logo svg.mark{width:34px;height:34px}
+  .logo .wm b{font-size:19px}
+  .hero{height:500px}
+  .hero .txt{padding-top:150px}
+  .hero h1{font-size:44px}
+  .intro-body{grid-template-columns:1fr;min-height:0}
+  .intro-pic{height:420px;margin:0 0 0 0}
+  .intro-pic .tri{left:-12px;top:-12px;width:80px;height:80px}
+  .intro-txt{padding:48px 0 0}
+  .icons{grid-template-columns:repeat(2,minmax(0,240px));gap:48px 24px}
+  .facts-a{min-height:0}
+  .svc-grid,.sec-grid{grid-template-columns:repeat(2,1fr)}
+  .auto-body{grid-template-columns:1fr}
+  .ftr .wrap{grid-template-columns:1fr;gap:24px}
+  .f-right{flex-direction:row;align-items:center}
+  .contact .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .hero{height:460px}
+  .hero .txt{padding-top:130px}
+  .hero .eyebrow{font-size:12px;letter-spacing:.2em}
+  .hero h1{font-size:32px}
+  .hero .sub{font-size:15px;line-height:24px;padding:0 10px}
+  .tabbar{height:56px;margin-top:-56px}
+  .tabbar .wrap{overflow-x:auto;padding:0;scrollbar-width:none}
+  .tabbar .wrap::-webkit-scrollbar{display:none}
+  .tabbar a{flex:none;padding:0 18px;font-size:15px}
+  .sec-head{padding:72px 0 40px}
+  .intro .sec-head,.ci .sec-head{padding:72px 0 44px}
+  .sec-head h2{font-size:28px}
+  .sec-head .desc{font-size:16px;line-height:26px;margin-top:18px}
+  .slash{height:20px;margin-top:14px}
+  .intro{padding-bottom:72px}
+  .intro-pic{height:300px}
+  .lead{font-size:22px;line-height:32px;margin-bottom:28px}
+  .intro-txt p.b,.auto-txt p.b{font-size:16px;line-height:26px}
+  .icons{grid-template-columns:1fr 1fr;gap:36px 12px}
+  .icon-item .ico{height:80px}
+  .icon-item .ico svg{width:56px;height:56px}
+  .icon-item h3{font-size:17px}
+  .icon-item p{font-size:16px}
+  .basis{font-size:14px;margin-top:36px}
+  .facts-b{padding:56px 0 40px}
+  .nums{grid-template-columns:1fr;gap:40px}
+  .num-item+.num-item{border-left:0;border-top:1px solid rgba(255,255,255,.12);padding-top:40px}
+  .big{font-size:64px}
+  .big small{font-size:24px}
+  .pill{font-size:15px;height:33px;margin-bottom:14px}
+  .services,.sectors{padding-bottom:72px}
+  .svc-grid,.sec-grid{grid-template-columns:1fr;gap:16px}
+  .svc{padding:28px 24px}
+  .svc svg{margin:14px 0 14px;width:44px;height:44px}
+  .sector .pic{height:180px}
+  .regions{font-size:16px}
+  .auto{padding-bottom:72px}
+  .console{font-size:13px}
+  .console .out{padding:18px;min-height:250px}
+  .ci{padding-bottom:90px}
+  .ci-cards{grid-template-columns:1fr;gap:16px}
+  .ci-card{height:240px}
+  .ci-card .lbl{font-size:18px}
+  .ci-wide{height:260px}
+  .ci-wide .sig{max-width:88%;margin-top:20px}
+  .ci-desc{margin:44px auto;font-size:16px;line-height:26px}
+  .dl{width:84px;height:60px;font-size:12px}
+  .contact .wrap{padding:64px 20px}
+  .contact h2{font-size:28px}
+  .contact p{font-size:16px}
+  .contact a.mail{width:100%;justify-content:center;font-size:15px;padding:18px}
+  .gap150{height:0}
+  .f-links{font-size:14px}
+  .f-info{font-size:13px;line-height:22px}
+  .f-info .sep{display:none}
+  .f-info .ln{display:block}
+}
+</style>
+</head>
+<body>
+
+<!-- 로고 심볼 정의: H형강 단면 + 초록 거셋 플레이트 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 48 48">
+    <rect x="5" y="7" width="38" height="6" fill="currentColor"/>
+    <rect x="5" y="35" width="38" height="6" fill="currentColor"/>
+    <rect x="21" y="13" width="6" height="22" fill="currentColor"/>
+    <path d="M8 32.5H18.5V16Z" fill="#22A06B"/>
+  </symbol>
+</svg>
+
+<!-- ───────── 0. HEADER ───────── -->
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="STRUTech 홈">
+      <svg class="mark"><use href="#mark"/></svg>
+      <span class="wm"><b>STRU<i>Tech</i></b><small>STRUTECHNOLOGY</small></span>
+    </a>
+
+    <ul class="gnb">
+      <li><a href="#intro">회사소개</a>
+        <div class="mega"><div class="wrap">
+          <div><h3>회사소개</h3><p class="m-desc">플랜트 구조물을 계산하고 그려내는<br>엔지니어링 팀, 스트루테크를 소개합니다.</p></div>
+          <ul><li><a href="#intro">회사 개요</a></li><li><a href="#facts">주요 현황</a></li><li><a href="#ci">CI 소개</a></li></ul>
+          <a class="banner" href="#facts"><div class="b-body"><p>AT A GLANCE</p><strong>숫자로 정리한<br>스트루테크</strong></div><div class="b-go">바로가기 <span>→</span></div><svg viewBox="0 0 48 48"><use href="#mark" style="color:#fff"/></svg></a>
+        </div></div>
+      </li>
+      <li><a href="#services">사업분야</a>
+        <div class="mega"><div class="wrap">
+          <div><h3>사업분야</h3><p class="m-desc">해석에서 도면, 물량, 3D 모델까지<br>구조 설계의 모든 단계를 수행합니다.</p></div>
+          <ul><li><a href="#services">토목 구조해석</a></li><li><a href="#services">철골 구조해석</a></li><li><a href="#services">지반 해석</a></li><li><a href="#services">도면 · 물량 산출</a></li><li><a href="#services">3D Modeling</a></li></ul>
+          <a class="banner" href="#services"><div class="b-body"><p>6 SERVICES</p><strong>하나의 팀이 이어서<br>끝까지 설계합니다</strong></div><div class="b-go">바로가기 <span>→</span></div><svg viewBox="0 0 48 48"><use href="#mark" style="color:#fff"/></svg></a>
+        </div></div>
+      </li>
+      <li><a href="#sectors">플랜트 분야</a>
+        <div class="mega"><div class="wrap">
+          <div><h3>플랜트 분야</h3><p class="m-desc">발전, 화공, Gas 플랜트의<br>국내외 프로젝트를 수행합니다.</p></div>
+          <ul><li><a href="#sectors">발전 플랜트</a></li><li><a href="#sectors">화공 플랜트</a></li><li><a href="#sectors">Gas Plant</a></li></ul>
+          <a class="banner" href="#sectors"><div class="b-body"><p>GLOBAL PROJECTS</p><strong>중동 · 아시아 · 미주<br>현장을 설계합니다</strong></div><div class="b-go">바로가기 <span>→</span></div><svg viewBox="0 0 48 48"><use href="#mark" style="color:#fff"/></svg></a>
+        </div></div>
+      </li>
+      <li><a href="#automation">설계 자동화</a>
+        <div class="mega"><div class="wrap">
+          <div><h3>설계 자동화</h3><p class="m-desc">엔지니어가 직접 만든 도구로<br>반복 계산을 표준화합니다.</p></div>
+          <ul><li><a href="#automation">자동화 개요</a></li><li><a href="#automation">Base Plate 설계</a></li><li><a href="#automation">계산서 자동 생성</a></li></ul>
+          <a class="banner" href="#automation"><div class="b-body"><p>IN-HOUSE TOOLS</p><strong>계산은 도구에게,<br>판단은 엔지니어에게</strong></div><div class="b-go">바로가기 <span>→</span></div><svg viewBox="0 0 48 48"><use href="#mark" style="color:#fff"/></svg></a>
+        </div></div>
+      </li>
+      <li><a href="#contact">문의하기</a>
+        <div class="mega"><div class="wrap">
+          <div><h3>문의하기</h3><p class="m-desc">입찰 설계, 상세설계, 구조 검토 등<br>필요한 단계부터 이야기해 주세요.</p></div>
+          <ul><li><a href="#contact">프로젝트 문의</a></li><li><a href="#ci">CI 다운로드</a></li></ul>
+          <a class="banner" href="#contact"><div class="b-body"><p>CONTACT</p><strong>도면 한 장부터<br>함께 검토합니다</strong></div><div class="b-go">문의하기 <span>→</span></div><svg viewBox="0 0 48 48"><use href="#mark" style="color:#fff"/></svg></a>
+        </div></div>
+      </li>
+    </ul>
+
+    <div class="util">
+      <span class="lang">KR</span>
+      <a class="cta" href="#contact">프로젝트 문의</a>
+      <button class="burger" id="burger" aria-label="메뉴 열기" aria-controls="drawer" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- 모바일 메뉴 -->
+<nav class="drawer" id="drawer" aria-label="모바일 메뉴">
+  <button class="close" id="drawerClose" aria-label="메뉴 닫기">×</button>
+  <details open><summary>회사소개</summary><div><a href="#intro">회사 개요</a><a href="#facts">주요 현황</a><a href="#ci">CI 소개</a></div></details>
+  <details><summary>사업분야</summary><div><a href="#services">토목 구조해석</a><a href="#services">철골 구조해석</a><a href="#services">지반 해석</a><a href="#services">도면 · 물량 산출</a><a href="#services">3D Modeling</a></div></details>
+  <details><summary>플랜트 분야</summary><div><a href="#sectors">발전 플랜트</a><a href="#sectors">화공 플랜트</a><a href="#sectors">Gas Plant</a></div></details>
+  <details><summary>설계 자동화</summary><div><a href="#automation">자동화 개요</a><a href="#automation">Base Plate 설계</a></div></details>
+  <a class="cta" href="#contact">프로젝트 문의하기</a>
+</nav>
+
+<main id="top">
+
+<!-- ───────── 1. HERO ───────── -->
+<section class="hero" aria-label="메인 비주얼">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="txt wrap">
+    <p class="eyebrow">STRUCTURE × TECHNOLOGY</p>
+    <h1>구조를 읽고, 기술로 답합니다</h1>
+    <p class="sub">발전 · 화공 · Gas 플랜트의 토목 · 철골 구조 설계 파트너, 스트루테크날로지</p>
+  </div>
+</section>
+<nav class="tabbar" aria-label="섹션 바로가기">
+  <div class="wrap">
+    <a href="#intro">회사 개요</a><a href="#facts">주요 현황</a><a href="#services">사업분야</a><a href="#sectors">플랜트 분야</a><a href="#automation">설계 자동화</a><a href="#ci">CI</a>
+  </div>
+</nav>
+
+<!-- ───────── 2. INTRO ───────── -->
+<section class="intro" id="intro">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="en">ABOUT STRUTECH</p><h2>회사 개요</h2><span class="slash"></span></div>
+    <div class="intro-body">
+      <div class="intro-pic rv" aria-hidden="true">
+        <svg class="tri" viewBox="0 0 120 120"><path d="M0 0H120L0 120Z" fill="#22A06B"/></svg>
+        <div class="art"><img src="img/intro.jpg" alt="플랜트 증류탑과 철골 플랫폼"></div>
+        <span class="cap">COLUMNS · STEEL PLATFORMS</span>
+      </div>
+      <div class="intro-txt rv">
+        <p class="lead">플랜트를 떠받치는 힘은 눈에 보이지 않습니다. 스트루테크는 그 힘을 <em>정확한 숫자와 도면</em>으로 바꾸는 구조 엔지니어링 회사입니다.</p>
+        <p class="b">발전 · 화공 · Gas 플랜트의 장비 기초부터 파이프랙, 철골 플랫폼까지 구조물 전 영역을 해석하고 설계합니다.</p>
+        <p class="b">해석, 도면, 물량 산출, 3D 모델을 한 팀이 연속해서 다루기 때문에 단계와 단계 사이에서 정보가 빠지지 않습니다.</p>
+        <p class="b">엔지니어가 직접 만든 자동화 도구로 반복 계산을 줄이고, 그렇게 얻은 시간을 검토와 품질에 다시 씁니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 3. KEY FACTS ───────── -->
+<section class="facts dark" id="facts">
+    <div class="facts-a">
+    <div class="wrap">
+      <div class="sec-head rv"><p class="en">AT A GLANCE</p><h2>숫자로 보는 STRUTech</h2><span class="slash"></span>
+        <p class="desc">스트루테크는 플랜트 구조 설계 한 분야에 집중해 온 엔지니어링 조직입니다.<br>우리가 일하는 곳과 다루는 분야를 한눈에 정리했습니다.</p></div>
+      <div class="icons rv">
+        <div class="icon-item">
+          <div class="ico"><svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2"><path d="M14 70V24L40 12L66 24V70"/><path d="M8 70H72"/><path d="M26 32H34M46 32H54M26 44H34M46 44H54M26 56H34M46 56H54"/><path d="M36 70V60H44V70"/></svg></div>
+          <h3>본사</h3><p>서울특별시</p>
+        </div>
+        <div class="icon-item">
+          <div class="ico"><svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2"><path d="M14 14H66V22H44V58H66V66H14V58H36V22H14Z"/><path d="M20 54L32 40" stroke="#22A06B"/></svg></div>
+          <h3>전문 분야</h3><p>토목 · 철골<br>구조 설계</p>
+        </div>
+        <div class="icon-item">
+          <div class="ico"><svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2"><path d="M8 70H72"/><path d="M12 70V40L26 48V40L40 48V40L54 48V70"/><path d="M58 70V14H66V70"/><path d="M60 8C62 4 66 4 68 8" stroke="#22A06B"/></svg></div>
+          <h3>대상 플랜트</h3><p>발전 · 화공<br>Gas Plant</p>
+        </div>
+        <div class="icon-item">
+          <div class="ico"><svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2"><circle cx="40" cy="40" r="28"/><path d="M12 40H68M40 12C30 22 30 58 40 68M40 12C50 22 50 58 40 68M18 26H62M18 54H62"/><circle cx="56" cy="30" r="3" fill="#22A06B" stroke="none"/></svg></div>
+          <h3>수행 지역</h3><p>중동 · 아시아<br>미주</p>
+        </div>
+      </div>
+      <p class="basis">기준일 : 2026. 12.</p>
+    </div>
+  </div>
+  <div class="facts-b">
+    <div class="wrap">
+      <div class="nums rv">
+        <div class="num-item"><span class="pill">설계 서비스</span><div class="big"><span class="count" data-to="6">6</span><small>개 분야</small></div></div>
+        <div class="num-item"><span class="pill">플랜트 섹터</span><div class="big"><span class="count" data-to="3">3</span><small>개 섹터</small></div></div>
+        <div class="num-item"><span class="pill">휴먼 에러 목표</span><div class="big"><span>0</span><small>건</small></div></div>
+      </div>
+      <p class="basis">기준일 : 2026. 12.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── SERVICES ───────── -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="en">WHAT WE DO</p><h2>사업분야</h2><span class="slash"></span>
+      <p class="desc">하중 검토에서 시공용 도면까지, 구조 설계에 필요한 여섯 가지 일을 한 팀이 이어서 수행합니다.</p></div>
+    <div class="svc-grid">
+      <article class="svc rv"><span class="no">01</span>
+        <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M6 44H46"/><path d="M12 44V34H40V44"/><path d="M18 34V24H34V34"/><path d="M26 24V8" stroke="#22A06B"/><path d="M21 13L26 8L31 13" stroke="#22A06B"/></svg>
+        <h3>토목 구조해석</h3><p>장비 기초, 말뚝 기초, 진동 기초, Pit · 수조 구조물의 하중을 검토하고 구조계산서로 정리합니다.</p></article>
+      <article class="svc rv"><span class="no">02</span>
+        <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M8 46V8M44 46V8M8 16H44M8 30H44"/><path d="M8 16L44 30" stroke="#22A06B"/><path d="M4 46H12M40 46H48"/></svg>
+        <h3>철골 구조해석</h3><p>파이프랙, 철골 구조물, 플랫폼을 해석하고 Base Plate · 앵커볼트 · 접합부를 상세하게 검토합니다.</p></article>
+      <article class="svc rv"><span class="no">03</span>
+        <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M4 18H48"/><path d="M4 28H48M4 38H48" stroke-dasharray="3 4"/><path d="M20 8H32V18H20Z" fill="#22A06B" stroke="#22A06B"/><path d="M26 22V46M22 42L26 46L30 42"/></svg>
+        <h3>지반 해석</h3><p>지반조사 자료를 바탕으로 지지력과 침하를 검토하고, Site Grading과 배수 계획을 지원합니다.</p></article>
+      <article class="svc rv"><span class="no">04</span>
+        <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M8 6H36L44 14V46H8Z"/><path d="M36 6V14H44"/><path d="M14 24H38M14 32H38M14 40H28"/><path d="M14 16H26" stroke="#22A06B"/></svg>
+        <h3>도면 작성</h3><p>기초 · 철골 설계도와 상세도를 작성하고, 발주처 코멘트에 맞춰 빠르게 개정합니다.</p></article>
+      <article class="svc rv"><span class="no">05</span>
+        <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M10 6H42V46H10Z"/><path d="M16 12H36V20H16Z" stroke="#22A06B"/><path d="M16 28H20M24 28H28M32 28H36M16 34H20M24 34H28M32 34H36M16 40H20M24 40H28M32 40H36"/></svg>
+        <h3>물량 산출</h3><p>입찰과 상세설계 단계에서 콘크리트 · 철근 · 철골 물량을 산출하고 근거와 함께 제출합니다.</p></article>
+      <article class="svc rv"><span class="no">06</span>
+        <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M26 6L44 16V36L26 46L8 36V16Z"/><path d="M8 16L26 26L44 16M26 26V46"/><path d="M26 26L44 16" stroke="#22A06B"/></svg>
+        <h3>3D Modeling</h3><p>토목 · 철골 3D 모델을 구축해 배관 · 기계와의 간섭을 미리 확인하고 협업을 돕습니다.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── SECTORS ───────── -->
+<section class="sectors grid-light" id="sectors">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="en">PLANT SECTORS</p><h2>플랜트 분야</h2><span class="slash"></span>
+      <p class="desc">설비가 다르면 하중도, 기준도 다릅니다. 세 가지 플랜트 분야에서 쌓은 경험으로 설계합니다.</p></div>
+    <div class="sec-grid">
+      <article class="sector rv">
+        <div class="pic"><span>POWER</span><img src="img/power.jpg" alt="가스복합화력 발전소 설비"></div>
+        <div class="bd"><h3>발전 플랜트</h3><p>복합화력(CCGT), 태양광, 원자력 관련 시설의 기초와 구조물을 설계합니다.</p></div>
+      </article>
+      <article class="sector rv">
+        <div class="pic"><span>PETROCHEMICAL</span><img src="img/petro.jpg" alt="정유·석유화학 단지의 냉각탑과 굴뚝"></div>
+        <div class="bd"><h3>화공 플랜트</h3><p>석유화학 · 화학 설비의 장비 기초, 파이프랙, 철골 구조물을 설계합니다.</p></div>
+      </article>
+      <article class="sector rv">
+        <div class="pic"><span>OIL &amp; GAS</span><img src="img/gas.jpg" alt="가스 저장 탱크 단지"></div>
+        <div class="bd"><h3>Gas Plant</h3><p>가스 처리시설과 저장 탱크 기초 등 Oil &amp; Gas 구조물을 설계합니다.</p></div>
+      </article>
+    </div>
+    <p class="regions rv">국내는 물론 <b>중동 · 아시아 · 미주</b> 해외 플랜트 프로젝트를 수행합니다.</p>
+  </div>
+</section>
+
+<!-- ───────── AUTOMATION ───────── -->
+<section class="auto dark grid-dark" id="automation">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="en">ENGINEERING AUTOMATION</p><h2>설계 자동화</h2><span class="slash"></span></div>
+    <div class="auto-body">
+      <div class="auto-txt rv">
+        <p class="lead">같은 계산을 두 번 하지 않도록, <em>도구를 직접 만듭니다.</em></p>
+        <p class="b">현업 엔지니어가 설계 경험을 코드로 옮겨 자체 자동화 프로그램을 개발합니다. 계산 로직이 표준화되니 결과가 일정하고, 검토자는 숫자 대신 판단에 집중할 수 있습니다.</p>
+        <ul class="steps">
+          <li><span>01</span>Base Plate · 앵커볼트 설계 자동화</li>
+          <li><span>02</span>하중 조합 입력과 구조계산서 생성</li>
+          <li><span>03</span>물량 산출까지 범위를 넓혀가는 중</li>
+        </ul>
+      </div>
+      <div class="console rv" aria-label="자동화 프로그램 실행 예시">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="out" id="console">
+          <p class="hl">$ strutech run base-plate</p>
+          <p>› 하중 조합 불러오기 ......... 12 cases</p>
+          <p>› 지압 응력 검토 ............. OK</p>
+          <p>› 앵커볼트 인장 · 전단 검토 ... OK</p>
+          <p>› 판 두께 산정 ............... OK</p>
+          <p>› 구조계산서 생성 ............ report.pdf</p>
+          <p class="ok">✓ 검토 완료 — 수작업 대비 반복 입력 없음</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 4. CI ───────── -->
+<section class="ci" id="ci">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="en">BRAND IDENTITY</p><h2>CI 소개</h2><span class="slash"></span>
+      <p class="desc">구조의 기본 단위인 H형강과 연결부를 잇는 거셋 플레이트로 만든 심볼입니다.</p></div>
+    <div class="ci-cards">
+      <div class="ci-card rv"><span class="lbl">심볼마크</span>
+        <svg class="sym" viewBox="0 0 190 148" style="color:#0E1A15"><use href="#mark" x="47" y="26" width="96" height="96"/></svg>
+      </div>
+      <div class="ci-card rv"><span class="lbl">그리드 시스템</span>
+        <svg class="sym" viewBox="0 0 190 148" fill="none">
+          <g stroke="#D3DED8" stroke-width=".8">
+            <path d="M47 26V122M59 26V122M71 26V122M83 26V122M95 26V122M107 26V122M119 26V122M131 26V122M143 26V122"/>
+            <path d="M47 26H143M47 38H143M47 50H143M47 62H143M47 74H143M47 86H143M47 98H143M47 110H143M47 122H143"/>
+          </g>
+          <g fill="none" stroke="#0E1A15" stroke-width="1.2"><rect x="57" y="40" width="76" height="12"/><rect x="57" y="96" width="76" height="12"/><rect x="89" y="52" width="12" height="44"/></g>
+          <path d="M63 91H84V58Z" stroke="#22A06B" stroke-width="1.2"/>
+          <g stroke="#22A06B" stroke-width=".8"><path d="M57 132H133M57 128V136M133 128V136"/></g>
+          <text x="95" y="146" font-size="8" text-anchor="middle" fill="#999" font-family="Space Grotesk">1u = 1/12</text>
+        </svg>
+      </div>
+    </div>
+    <p class="ci-desc rv">상 · 하부 플랜지와 웨브는 흔들림 없는 기술력을, 초록색 거셋 플레이트는 사람과 기술, 고객과 프로젝트를 단단히 잇는 스트루테크의 역할을 뜻합니다. 심볼과 워드마크는 정해진 비율을 지켜 사용합니다.</p>
+    <div class="ci-cards">
+      <div class="ci-card ci-wide rv"><span class="lbl">시그니처<small>국문 · 영문 조합</small></span>
+        <svg class="sig" id="signature" viewBox="0 0 520 49" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(0,0.5) scale(1)">
+            <rect x="5" y="7" width="38" height="6" fill="#0E1A15"/><rect x="5" y="35" width="38" height="6" fill="#0E1A15"/><rect x="21" y="13" width="6" height="22" fill="#0E1A15"/><path d="M8 32.5H18.5V16Z" fill="#22A06B"/>
+          </g>
+          <text x="62" y="38" font-family="Space Grotesk, sans-serif" font-size="36" font-weight="700" fill="#0E1A15" letter-spacing="1">STRU<tspan font-weight="400">Tech</tspan></text>
+          <rect x="262" y="8" width="2" height="34" fill="#D3DED8"/>
+          <text x="286" y="23" font-family="Noto Sans KR, sans-serif" font-size="17" font-weight="700" fill="#0E1A15">주식회사 스트루테크날로지</text>
+          <text x="286" y="43" font-family="Space Grotesk, sans-serif" font-size="13" fill="#666" letter-spacing="3">STRUTECHNOLOGY CO., LTD.</text>
+        </svg>
+        <button class="dl" id="dl" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3V13M5 9L10 14L15 9M3 17H17"/></svg>다운로드</button>
+      </div>
+    </div>
+    <div class="palette rv">
+      <div class="chip"><i style="background:#0E1A15"></i><div>STRU Forest<span>#0E1A15</span></div></div>
+      <div class="chip"><i style="background:#22A06B"></i><div>Gusset Green<span>#22A06B</span></div></div>
+      <div class="chip"><i style="background:#F1F5F2"></i><div>Blueprint Paper<span>#F1F5F2</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── CONTACT ───────── -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <h2>도면 한 장부터,<br>함께 검토하겠습니다</h2>
+      <p>입찰 설계, 상세설계, 구조 검토와 의견서까지 — 프로젝트가 지금 있는 단계에서 시작합니다.</p>
+    </div>
+    <a class="mail rv" href="mailto:jbchoe@stru-tech.com">jbchoe@stru-tech.com <span>→</span></a>
+  </div>
+</section>
+<div class="gap150"></div>
+
+</main>
+
+<!-- ───────── 5. FOOTER ───────── -->
+<footer class="ftr">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="STRUTech 홈">
+      <svg class="mark" style="color:#8A8A8A"><use href="#mark"/></svg>
+      <span class="wm"><b>STRU<i>Tech</i></b><small>STRUTECHNOLOGY</small></span>
+    </a>
+    <div>
+      <ul class="f-links"><li><a href="#intro">회사소개</a></li><li><a href="#services">사업분야</a></li><li><a href="#sectors">플랜트 분야</a></li><li><a href="#automation">설계 자동화</a></li><li><a href="#" class="bold">개인정보처리방침</a></li></ul>
+      <ul class="f-links"><li><a href="#">이메일무단수집거부</a></li><li><a href="#contact">문의하기</a></li><li><a href="#ci">CI 다운로드</a></li></ul>
+      <p class="f-info">
+        <span class="ln">대표이사 최종범</span><span class="sep">|</span><span class="ln">대표전화 [대표 전화번호]</span><span class="sep">|</span><span class="ln">이메일 jbchoe@stru-tech.com</span><br>
+        <span class="ln">서울특별시 [상세 주소]</span><span class="sep">|</span><span class="ln">사업자등록번호 [사업자등록번호]</span><br>
+        © 2026 Strutechnology Co., Ltd. All rights reserved.
+      </p>
+    </div>
+    <div class="f-right">
+      <label class="sr" for="jump">바로가기</label>
+      <select id="jump"><option value="">바로가기</option><option value="#services">사업분야</option><option value="#sectors">플랜트 분야</option><option value="#automation">설계 자동화</option><option value="#contact">문의하기</option></select>
+      <button class="top" type="button" id="toTop" aria-label="맨 위로">TOP</button>
+    </div>
+  </div>
+<div class="credits wrap">
+  <p>사진 출처 (Wikimedia Commons, 잘라내기 등 편집함) ·
+  <a href="https://commons.wikimedia.org/wiki/File:Wesseling_Refinery_at_Dusk,_March_2018.jpg" target="_blank" rel="noopener">메인 비주얼: Martin Falbisoner, CC BY-SA 4.0</a> ·
+  <a href="https://commons.wikimedia.org/wiki/File:Colonne_distillazione.jpg" target="_blank" rel="noopener">회사 개요: Luigi Chiesa, CC BY 3.0</a> ·
+  <a href="https://commons.wikimedia.org/wiki/File:Anacortes_Refinery_31911.JPG" target="_blank" rel="noopener">주요 현황: Walter Siegmund, CC BY-SA 3.0</a> ·
+  <a href="https://commons.wikimedia.org/wiki/File:Marmaraere%C4%9Flisi_Natural_Gas_Combined_Cycle_Power_Plant.jpg" target="_blank" rel="noopener">발전: Harald the Bard, CC BY-SA 4.0</a> ·
+  <a href="https://commons.wikimedia.org/wiki/File:Godorf_Cologne_Rhineland-Refinery-08.jpg" target="_blank" rel="noopener">화공: CEphoto, Uwe Aranas, CC BY-SA 3.0</a> ·
+  <a href="https://commons.wikimedia.org/wiki/File:Gas_storage_tanks_at_LNG_terminal_-_geograph.org.uk_-_1025438.jpg" target="_blank" rel="noopener">Gas: Robin Lucas, CC BY-SA 2.0</a></p>
+</div>
+</footer>
+
+<script>
+(function(){
+  const hdr=document.getElementById('hdr');
+  const onScroll=()=>hdr.classList.toggle('solid',window.scrollY>40);
+  onScroll(); addEventListener('scroll',onScroll,{passive:true});
+
+  // 모바일 메뉴
+  const drawer=document.getElementById('drawer'), burger=document.getElementById('burger');
+  const setDrawer=open=>{drawer.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':''};
+  burger.onclick=()=>setDrawer(true);
+  document.getElementById('drawerClose').onclick=()=>setDrawer(false);
+  drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setDrawer(false)));
+  addEventListener('keydown',e=>{if(e.key==='Escape')setDrawer(false)});
+
+  // 메가메뉴 링크 클릭 후 닫기
+  document.querySelectorAll('.mega a').forEach(a=>a.addEventListener('click',()=>document.activeElement.blur()));
+
+  // 등장 애니메이션 · 숫자 카운트 · 콘솔
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    e.target.querySelectorAll('.count').forEach(c=>{
+      const to=+c.dataset.to;let n=0;c.textContent='0';
+      const t=setInterval(()=>{c.textContent=++n;if(n>=to)clearInterval(t)},120);
+    });
+    if(e.target.classList.contains('console')){
+      e.target.querySelectorAll('.out p').forEach((p,i)=>setTimeout(()=>p.classList.add('show'),300+i*380));
+    }
+  }),{threshold:.2});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  // 탭바 현재 위치 표시
+  const tabs=[...document.querySelectorAll('.tabbar a')];
+  const secs=tabs.map(a=>document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll',()=>{
+    let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<200)cur=i});
+    tabs.forEach((t,i)=>t.classList.toggle('on',i===cur));
+  },{passive:true});
+
+  // 시그니처 SVG 다운로드
+  document.getElementById('dl').onclick=()=>{
+    const svg=document.getElementById('signature').cloneNode(true);
+    svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
+    svg.removeAttribute('class');svg.removeAttribute('id');
+    const blob=new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n'+svg.outerHTML],{type:'image/svg+xml'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='STRUTech_signature.svg';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+
+  document.getElementById('jump').onchange=e=>{if(e.target.value)location.hash=e.target.value;e.target.value=''};
+  document.getElementById('toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+})();
+</script>
+</body>
+</html>
