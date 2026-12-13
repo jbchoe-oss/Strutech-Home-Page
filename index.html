@@ -37,6 +37,11 @@ button{font:inherit;cursor:pointer}
 .logo .wm b{font-family:var(--en);font-size:22px;font-weight:700;letter-spacing:.02em}
 .logo .wm b i{font-style:normal;font-weight:400}
 .logo .wm small{font-size:11px;letter-spacing:.18em;opacity:.7;margin-top:5px}
+.logo-img{height:62px;width:auto}
+.hdr .logo .on-light{display:none}
+.hdr.solid .logo .on-dark,.hdr:hover .logo .on-dark{display:none}
+.hdr.solid .logo .on-light,.hdr:hover .logo .on-light{display:block}
+.ftr .logo-img{height:48px;opacity:.85}
 .gnb{display:flex;height:100%;margin:0;padding:0;list-style:none}
 .gnb>li{height:100%}
 .gnb>li>a{display:flex;align-items:center;height:100%;padding:0 19px;font-size:20px;position:relative}
@@ -246,6 +251,7 @@ button{font:inherit;cursor:pointer}
   .hdr{background:rgba(14,26,21,.9);color:#fff;backdrop-filter:blur(6px)}
   .hdr.solid,.hdr:hover{background:#fff;color:var(--title)}
   .logo svg.mark{width:34px;height:34px}
+  .logo-img{height:40px}
   .logo .wm b{font-size:19px}
   .hero{height:500px}
   .hero .txt{padding-top:150px}
@@ -339,8 +345,8 @@ button{font:inherit;cursor:pointer}
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a href="#top" class="logo" aria-label="STRUTech 홈">
-      <svg class="mark"><use href="#mark"/></svg>
-      <span class="wm"><b>STRU<i>Tech</i></b><small>STRUTECHNOLOGY</small></span>
+      <img class="logo-img on-dark" src="img/logo-white.png" alt="STRUTech C/A System &amp; Engineering">
+      <img class="logo-img on-light" src="img/logo.png" alt="" aria-hidden="true">
     </a>
 
     <ul class="gnb">
@@ -619,8 +625,7 @@ button{font:inherit;cursor:pointer}
 <footer class="ftr">
   <div class="wrap">
     <a href="#top" class="logo" aria-label="STRUTech 홈">
-      <svg class="mark" style="color:#8A8A8A"><use href="#mark"/></svg>
-      <span class="wm"><b>STRU<i>Tech</i></b><small>STRUTECHNOLOGY</small></span>
+      <img class="logo-img" src="img/logo-white.png" alt="STRUTech C/A System &amp; Engineering">
     </a>
     <div>
       <ul class="f-links"><li><a href="#intro">회사소개</a></li><li><a href="#services">사업분야</a></li><li><a href="#sectors">플랜트 분야</a></li><li><a href="#automation">설계 자동화</a></li><li><a href="#" class="bold">개인정보처리방침</a></li></ul>
