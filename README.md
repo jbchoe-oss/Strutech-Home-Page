@@ -12,24 +12,21 @@
 
 PC와 휴대폰 화면 모두 대응합니다 (1024px·640px 이하에서 배치 전환, 모바일 햄버거 메뉴).
 
-## 사진 출처 (Wikimedia Commons)
+## 사진
 
-모든 사진은 저작자 표시가 필요한 라이선스입니다. 페이지 푸터의 출처 표기를 지우지 마세요.
-원본을 잘라내기·크기 조정·어둡게 처리 등 편집해 사용했으며, CC BY-SA 사진의 편집본은 같은 라이선스를 따릅니다.
+`img/` 의 사진은 회사 Company Profile(2026)의 프로젝트 갤러리 이미지입니다. 같은 이름 파일로 교체하면 페이지에 바로 반영됩니다.
 
-| 파일 | 위치 | 원본 | 작가 | 라이선스 |
-| --- | --- | --- | --- | --- |
-| `img/hero.jpg` | 메인 비주얼 | [Wesseling Refinery at Dusk, March 2018](https://commons.wikimedia.org/wiki/File:Wesseling_Refinery_at_Dusk,_March_2018.jpg) | Martin Falbisoner | CC BY-SA 4.0 |
-| `img/intro.jpg` | 회사 개요 | [Colonne distillazione](https://commons.wikimedia.org/wiki/File:Colonne_distillazione.jpg) | Luigi Chiesa | CC BY 3.0 |
-| `img/facts.jpg` | 주요 현황 배경 | [Anacortes Refinery 31911](https://commons.wikimedia.org/wiki/File:Anacortes_Refinery_31911.JPG) | Walter Siegmund | CC BY-SA 3.0 |
-| `img/power.jpg` | 발전 플랜트 | [Marmaraereğlisi Natural Gas Combined Cycle Power Plant](https://commons.wikimedia.org/wiki/File:Marmaraere%C4%9Flisi_Natural_Gas_Combined_Cycle_Power_Plant.jpg) | Harald the Bard | CC BY-SA 4.0 (운영사 간판 부분 잘라냄) |
-| `img/petro.jpg` | 화공 플랜트 | [Godorf Cologne Rhineland-Refinery-08](https://commons.wikimedia.org/wiki/File:Godorf_Cologne_Rhineland-Refinery-08.jpg) | CEphoto, Uwe Aranas | CC BY-SA 3.0 |
-| `img/gas.jpg` | Gas Plant | [Gas storage tanks at LNG terminal](https://commons.wikimedia.org/wiki/File:Gas_storage_tanks_at_LNG_terminal_-_geograph.org.uk_-_1025438.jpg) | Robin Lucas | CC BY-SA 2.0 |
-
-자사 현장 사진이 생기면 `img/` 안의 같은 이름 파일로 교체하고, 해당 출처 표기를 푸터와 이 표에서 지우면 됩니다.
+| 파일 | 위치 |
+| --- | --- |
+| `img/hero.jpg` | 메인 비주얼 (정유 · 석유화학 플랜트) |
+| `img/intro.jpg` | 회사 개요 |
+| `img/facts.jpg` | 숫자로 보는 STRUTech 배경 (모듈 제작장) |
+| `img/power.jpg` | 발전 플랜트 |
+| `img/petro.jpg` | 화공 플랜트 (PC 파이프랙) |
+| `img/gas.jpg` | GAS 플랜트 (LNG 3D 모델) |
+| `img/logo.png` · `img/logo-white.png` · `img/symbol.png` | 회사 로고 · 심볼마크 |
 
 ## 남은 작업
 
-- 푸터의 `[상세 주소]`, `[대표 전화번호]`, `[사업자등록번호]` 채우기
 - 개인정보처리방침·이메일무단수집거부 페이지 연결
-- 화공(`petro.jpg`, 500px)·Gas(`gas.jpg`, 500px) 사진은 해상도가 낮아 자사 사진으로 교체 권장
+- 메인 비주얼(`hero.jpg`)은 가로 911px라 큰 화면에서 흐릿할 수 있어 고해상도 원본으로 교체 권장

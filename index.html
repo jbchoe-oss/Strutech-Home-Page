@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STRUTech — 플랜트 토목·철골 구조 설계</title>
-<meta name="description" content="스트루테크날로지는 발전·화공·Gas 플랜트의 토목·철골 구조 설계를 수행하는 엔지니어링 기업입니다.">
+<meta name="description" content="스트루테크날로지는 발전(복합화력·SMR·원전), 화공(Module·PC), GAS(LNG·수전해) 플랜트 토목·철골 분야의 최적 설계 파트너입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200;400;500;600;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -181,6 +181,29 @@ button{font:inherit;cursor:pointer}
 .console .hl{color:var(--brand)}
 .console .ok{color:#C8F7DC}
 
+/* ───────── RECORDS ───────── */
+.records{padding-bottom:110px}
+.rec-sum{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--title);border-bottom:1px solid var(--line);margin-bottom:40px}
+.rec-sum div{padding:28px 10px;text-align:center}
+.rec-sum div+div{border-left:1px solid var(--line)}
+.rec-sum b{display:block;font-family:var(--en);font-size:48px;font-weight:600;line-height:1;color:var(--brand-dk)}
+.rec-sum span{display:block;margin-top:10px;font-size:16px;color:var(--title)}
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.rec{border:1px solid var(--line);padding:30px 28px}
+.rec h3{margin:0 0 16px;font-size:24px;font-weight:800;color:var(--title)}
+.rec h3 small{display:block;font-size:14px;font-weight:500;color:var(--brand-dk);margin-top:4px}
+.rec ul{list-style:none;margin:0;padding:0}
+.rec li{padding:11px 0;border-top:1px solid var(--line)}
+.rec li b{display:block;font-size:16px;font-weight:600;color:var(--title)}
+.rec li span{font-size:14px;color:var(--body)}
+.clients{margin:40px 0 0;text-align:center;font-size:16px;line-height:1.8;color:var(--body)}
+.clients b{color:var(--title);margin-right:12px}
+.sector .tags{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--brand-dk)}
+.auto-gain{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0}
+.auto-gain div{border:1px solid #24362E;padding:16px 14px;background:rgba(255,255,255,.03)}
+.auto-gain b{display:block;font-size:17px;color:var(--glow);margin-bottom:6px}
+.auto-gain span{font-size:14px;line-height:1.5;color:#BFD3C9}
+
 /* ───────── 4. CI ───────── */
 .ci{background:var(--gray);padding-bottom:150px}
 .ci .sec-head{padding:100px 0 80px}
@@ -191,7 +214,11 @@ button{font:inherit;cursor:pointer}
 .ci-card .sym{width:190px;height:148px}
 .ci-desc{margin:75px auto;max-width:820px;text-align:center;font-size:18px;line-height:28px}
 .ci-wide{grid-column:1/-1}
-.ci-wide .sig{width:620px;max-width:80%;height:auto}
+.ci-wide .sig{width:520px;max-width:80%;height:auto}
+.ci-card .sym-img{height:190px;width:auto}
+.ci-grid{width:240px;height:240px;display:flex;align-items:center;justify-content:center;border:1px solid #C9D3CE;background-image:linear-gradient(#E1E8E4 1px,transparent 1px),linear-gradient(90deg,#E1E8E4 1px,transparent 1px);background-size:20px 20px;background-position:-1px -1px;position:relative}
+.ci-grid img{height:200px;width:auto;opacity:.92}
+.ci-grid::after{content:"1u = 1/12";position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-family:var(--en);font-size:12px;color:#999}
 .dl{position:absolute;right:0;bottom:0;width:105px;height:76px;background:var(--ink);color:#fff;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px}
 .dl:hover{background:var(--brand);color:var(--ink)}
 .dl svg{width:20px;height:20px}
@@ -225,10 +252,6 @@ button{font:inherit;cursor:pointer}
 .f-right .top{width:42px;height:42px;border-radius:50%;border:1px solid #555;background:none;color:#bbb;font-family:var(--en);font-size:12px}
 .f-right .top:hover{border-color:var(--brand);color:var(--brand)}
 
-.ftr .credits{display:block}
-.credits{margin-top:28px;padding-top:18px;border-top:1px solid #333}
-.credits p{margin:0;font-size:12px;line-height:20px;color:#777}
-.credits a:hover{color:#bbb}
 
 /* 스크롤 등장 */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
@@ -263,6 +286,10 @@ button{font:inherit;cursor:pointer}
   .icons{grid-template-columns:repeat(2,minmax(0,240px));gap:48px 24px}
   .facts-a{min-height:0}
   .svc-grid,.sec-grid{grid-template-columns:repeat(2,1fr)}
+  .rec-grid{grid-template-columns:1fr}
+  .rec-sum{grid-template-columns:repeat(2,1fr)}
+  .rec-sum div:nth-child(3){border-left:0}
+  .rec-sum div:nth-child(n+3){border-top:1px solid var(--line)}
   .auto-body{grid-template-columns:1fr}
   .ftr .wrap{grid-template-columns:1fr;gap:24px}
   .f-right{flex-direction:row;align-items:center}
@@ -300,7 +327,11 @@ button{font:inherit;cursor:pointer}
   .big{font-size:64px}
   .big small{font-size:24px}
   .pill{font-size:15px;height:33px;margin-bottom:14px}
-  .services,.sectors{padding-bottom:72px}
+  .services,.sectors,.records{padding-bottom:72px}
+  .rec-sum b{font-size:36px}
+  .rec-sum span{font-size:14px}
+  .rec{padding:24px 20px}
+  .auto-gain{grid-template-columns:1fr}
   .svc-grid,.sec-grid{grid-template-columns:1fr;gap:16px}
   .svc{padding:28px 24px}
   .svc svg{margin:14px 0 14px;width:44px;height:44px}
@@ -311,7 +342,10 @@ button{font:inherit;cursor:pointer}
   .console .out{padding:18px;min-height:250px}
   .ci{padding-bottom:90px}
   .ci-cards{grid-template-columns:1fr;gap:16px}
-  .ci-card{height:240px}
+  .ci-card{height:280px}
+  .ci-card .sym-img{height:150px}
+  .ci-grid{width:200px;height:200px;background-size:16.6px 16.6px}
+  .ci-grid img{height:166px}
   .ci-card .lbl{font-size:18px}
   .ci-wide{height:260px}
   .ci-wide .sig{max-width:88%;margin-top:20px}
@@ -366,16 +400,16 @@ button{font:inherit;cursor:pointer}
       </li>
       <li><a href="#sectors">플랜트 분야</a>
         <div class="mega"><div class="wrap">
-          <div><h3>플랜트 분야</h3><p class="m-desc">발전, 화공, Gas 플랜트의<br>국내외 프로젝트를 수행합니다.</p></div>
-          <ul><li><a href="#sectors">발전 플랜트</a></li><li><a href="#sectors">화공 플랜트</a></li><li><a href="#sectors">Gas Plant</a></li></ul>
-          <a class="banner" href="#sectors"><div class="b-body"><p>GLOBAL PROJECTS</p><strong>중동 · 아시아 · 미주<br>현장을 설계합니다</strong></div><div class="b-go">바로가기 <span>→</span></div><svg viewBox="0 0 48 48"><use href="#mark" style="color:#fff"/></svg></a>
+          <div><h3>플랜트 분야</h3><p class="m-desc">발전, 화공, GAS 플랜트의<br>국내외 프로젝트를 수행합니다.</p></div>
+          <ul><li><a href="#sectors">발전 (복합화력 · SMR · 원전)</a></li><li><a href="#sectors">화공 (Module · PC)</a></li><li><a href="#sectors">GAS (LNG · 수전해)</a></li><li><a href="#records">주요 실적</a></li></ul>
+          <a class="banner" href="#records"><div class="b-body"><p>GLOBAL PROJECTS</p><strong>국내외 17개국 현장을<br>설계했습니다</strong></div><div class="b-go">바로가기 <span>→</span></div><svg viewBox="0 0 48 48"><use href="#mark" style="color:#fff"/></svg></a>
         </div></div>
       </li>
       <li><a href="#automation">설계 자동화</a>
         <div class="mega"><div class="wrap">
-          <div><h3>설계 자동화</h3><p class="m-desc">엔지니어가 직접 만든 도구로<br>반복 계산을 표준화합니다.</p></div>
-          <ul><li><a href="#automation">자동화 개요</a></li><li><a href="#automation">Base Plate 설계</a></li><li><a href="#automation">계산서 자동 생성</a></li></ul>
-          <a class="banner" href="#automation"><div class="b-body"><p>IN-HOUSE TOOLS</p><strong>계산은 도구에게,<br>판단은 엔지니어에게</strong></div><div class="b-go">바로가기 <span>→</span></div><svg viewBox="0 0 48 48"><use href="#mark" style="color:#fff"/></svg></a>
+          <div><h3>설계 자동화</h3><p class="m-desc">엔지니어가 직접 만든 도구로<br>설계 생산성을 높입니다.</p></div>
+          <ul><li><a href="#automation">생산성 향상</a></li><li><a href="#automation">iCAS 기초 설계</a></li><li><a href="#automation">Base Plate 설계</a></li></ul>
+          <a class="banner" href="#automation"><div class="b-body"><p>PRODUCTIVITY</p><strong>자체 개발 도구로<br>생산성을 높입니다</strong></div><div class="b-go">바로가기 <span>→</span></div><svg viewBox="0 0 48 48"><use href="#mark" style="color:#fff"/></svg></a>
         </div></div>
       </li>
       <li><a href="#contact">문의하기</a>
@@ -400,7 +434,7 @@ button{font:inherit;cursor:pointer}
   <button class="close" id="drawerClose" aria-label="메뉴 닫기">×</button>
   <details open><summary>회사소개</summary><div><a href="#intro">회사 개요</a><a href="#facts">주요 현황</a><a href="#ci">CI 소개</a></div></details>
   <details><summary>사업분야</summary><div><a href="#services">토목 구조해석</a><a href="#services">철골 구조해석</a><a href="#services">지반 해석</a><a href="#services">도면 · 물량 산출</a><a href="#services">3D Modeling</a></div></details>
-  <details><summary>플랜트 분야</summary><div><a href="#sectors">발전 플랜트</a><a href="#sectors">화공 플랜트</a><a href="#sectors">Gas Plant</a></div></details>
+  <details><summary>플랜트 분야</summary><div><a href="#sectors">발전 플랜트</a><a href="#sectors">화공 플랜트</a><a href="#sectors">GAS 플랜트</a><a href="#records">주요 실적</a></div></details>
   <details><summary>설계 자동화</summary><div><a href="#automation">자동화 개요</a><a href="#automation">Base Plate 설계</a></div></details>
   <a class="cta" href="#contact">프로젝트 문의하기</a>
 </nav>
@@ -413,12 +447,12 @@ button{font:inherit;cursor:pointer}
   <div class="txt wrap">
     <p class="eyebrow">STRUCTURE × TECHNOLOGY</p>
     <h1>구조를 읽고, 기술로 답합니다</h1>
-    <p class="sub">발전 · 화공 · Gas 플랜트의 토목 · 철골 구조 설계 파트너, 스트루테크날로지</p>
+    <p class="sub">발전(복합화력 · SMR · 원전) · 화공(Module · PC) · GAS(LNG · 수전해)<br>플랜트 토목 · 철골 분야 최적 설계 파트너, 스트루테크날로지</p>
   </div>
 </section>
 <nav class="tabbar" aria-label="섹션 바로가기">
   <div class="wrap">
-    <a href="#intro">회사 개요</a><a href="#facts">주요 현황</a><a href="#services">사업분야</a><a href="#sectors">플랜트 분야</a><a href="#automation">설계 자동화</a><a href="#ci">CI</a>
+    <a href="#intro">회사 개요</a><a href="#facts">주요 현황</a><a href="#services">사업분야</a><a href="#sectors">플랜트 분야</a><a href="#records">주요 실적</a><a href="#automation">설계 자동화</a><a href="#ci">CI</a>
   </div>
 </nav>
 
@@ -434,7 +468,7 @@ button{font:inherit;cursor:pointer}
       </div>
       <div class="intro-txt rv">
         <p class="lead">플랜트를 떠받치는 힘은 눈에 보이지 않습니다. 스트루테크는 그 힘을 <em>정확한 숫자와 도면</em>으로 바꾸는 구조 엔지니어링 회사입니다.</p>
-        <p class="b">발전 · 화공 · Gas 플랜트의 장비 기초부터 파이프랙, 철골 플랫폼까지 구조물 전 영역을 해석하고 설계합니다.</p>
+        <p class="b">2008년 설립 이후 발전(복합화력 · SMR · 원전), 화공(Module · PC), GAS(LNG · 수전해) 플랜트의 장비 기초부터 파이프랙, 모듈 구조물, 철골 플랫폼까지 300건이 넘는 프로젝트를 설계했습니다.</p>
         <p class="b">해석, 도면, 물량 산출, 3D 모델을 한 팀이 연속해서 다루기 때문에 단계와 단계 사이에서 정보가 빠지지 않습니다.</p>
         <p class="b">엔지니어가 직접 만든 자동화 도구로 반복 계산을 줄이고, 그렇게 얻은 시간을 검토와 품질에 다시 씁니다.</p>
       </div>
@@ -447,11 +481,11 @@ button{font:inherit;cursor:pointer}
     <div class="facts-a">
     <div class="wrap">
       <div class="sec-head rv"><p class="en">AT A GLANCE</p><h2>숫자로 보는 STRUTech</h2><span class="slash"></span>
-        <p class="desc">스트루테크는 플랜트 구조 설계 한 분야에 집중해 온 엔지니어링 조직입니다.<br>우리가 일하는 곳과 다루는 분야를 한눈에 정리했습니다.</p></div>
+        <p class="desc">2008년부터 플랜트 토목 · 구조 설계 한 분야에 집중해 온 엔지니어링 조직입니다.<br>우리가 일하는 곳과 다루는 분야를 한눈에 정리했습니다.</p></div>
       <div class="icons rv">
         <div class="icon-item">
           <div class="ico"><svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2"><path d="M14 70V24L40 12L66 24V70"/><path d="M8 70H72"/><path d="M26 32H34M46 32H54M26 44H34M46 44H54M26 56H34M46 56H54"/><path d="M36 70V60H44V70"/></svg></div>
-          <h3>본사</h3><p>서울특별시</p>
+          <h3>본사</h3><p>서울 금천구<br>가산디지털단지</p>
         </div>
         <div class="icon-item">
           <div class="ico"><svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2"><path d="M14 14H66V22H44V58H66V66H14V58H36V22H14Z"/><path d="M20 54L32 40" stroke="#22A06B"/></svg></div>
@@ -459,11 +493,11 @@ button{font:inherit;cursor:pointer}
         </div>
         <div class="icon-item">
           <div class="ico"><svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2"><path d="M8 70H72"/><path d="M12 70V40L26 48V40L40 48V40L54 48V70"/><path d="M58 70V14H66V70"/><path d="M60 8C62 4 66 4 68 8" stroke="#22A06B"/></svg></div>
-          <h3>대상 플랜트</h3><p>발전 · 화공<br>Gas Plant</p>
+          <h3>대상 플랜트</h3><p>발전 · 화공<br>GAS</p>
         </div>
         <div class="icon-item">
           <div class="ico"><svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2"><circle cx="40" cy="40" r="28"/><path d="M12 40H68M40 12C30 22 30 58 40 68M40 12C50 22 50 58 40 68M18 26H62M18 54H62"/><circle cx="56" cy="30" r="3" fill="#22A06B" stroke="none"/></svg></div>
-          <h3>수행 지역</h3><p>중동 · 아시아<br>미주</p>
+          <h3>수행 지역</h3><p>중동 · 아시아<br>미주 · 유럽</p>
         </div>
       </div>
       <p class="basis">기준일 : 2026. 12.</p>
@@ -472,9 +506,9 @@ button{font:inherit;cursor:pointer}
   <div class="facts-b">
     <div class="wrap">
       <div class="nums rv">
-        <div class="num-item"><span class="pill">설계 서비스</span><div class="big"><span class="count" data-to="6">6</span><small>개 분야</small></div></div>
-        <div class="num-item"><span class="pill">플랜트 섹터</span><div class="big"><span class="count" data-to="3">3</span><small>개 섹터</small></div></div>
-        <div class="num-item"><span class="pill">휴먼 에러 목표</span><div class="big"><span>0</span><small>건</small></div></div>
+        <div class="num-item"><span class="pill">수행 프로젝트 (2008~2026)</span><div class="big"><span class="count" data-to="300">300</span><small>건+</small></div></div>
+        <div class="num-item"><span class="pill">엔지니어 (평균 경력 22년)</span><div class="big"><span class="count" data-to="40">40</span><small>명</small></div></div>
+        <div class="num-item"><span class="pill">수행 국가 (국내 포함)</span><div class="big"><span class="count" data-to="17">17</span><small>개국</small></div></div>
       </div>
       <p class="basis">기준일 : 2026. 12.</p>
     </div>
@@ -489,22 +523,22 @@ button{font:inherit;cursor:pointer}
     <div class="svc-grid">
       <article class="svc rv"><span class="no">01</span>
         <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M6 44H46"/><path d="M12 44V34H40V44"/><path d="M18 34V24H34V34"/><path d="M26 24V8" stroke="#22A06B"/><path d="M21 13L26 8L31 13" stroke="#22A06B"/></svg>
-        <h3>토목 구조해석</h3><p>장비 기초, 말뚝 기초, 진동 기초, Pit · 수조 구조물의 하중을 검토하고 구조계산서로 정리합니다.</p></article>
+        <h3>토목 구조해석</h3><p>장비 기초, 말뚝 기초, GTG · STG · 압축기 진동기초, Pit · 수조 구조물을 해석하고 내진 해석 · 성능평가까지 수행합니다.</p></article>
       <article class="svc rv"><span class="no">02</span>
         <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M8 46V8M44 46V8M8 16H44M8 30H44"/><path d="M8 16L44 30" stroke="#22A06B"/><path d="M4 46H12M40 46H48"/></svg>
-        <h3>철골 구조해석</h3><p>파이프랙, 철골 구조물, 플랫폼을 해석하고 Base Plate · 앵커볼트 · 접합부를 상세하게 검토합니다.</p></article>
+        <h3>철골 구조해석</h3><p>파이프랙, 모듈 구조물, 플랫폼을 해석하고 Base Plate · 앵커볼트 · 접합부를 상세하게 검토합니다. 모듈 운송 · 인양 검토도 수행합니다.</p></article>
       <article class="svc rv"><span class="no">03</span>
         <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M4 18H48"/><path d="M4 28H48M4 38H48" stroke-dasharray="3 4"/><path d="M20 8H32V18H20Z" fill="#22A06B" stroke="#22A06B"/><path d="M26 22V46M22 42L26 46L30 42"/></svg>
         <h3>지반 해석</h3><p>지반조사 자료를 바탕으로 지지력과 침하를 검토하고, Site Grading과 배수 계획을 지원합니다.</p></article>
       <article class="svc rv"><span class="no">04</span>
         <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M8 6H36L44 14V46H8Z"/><path d="M36 6V14H44"/><path d="M14 24H38M14 32H38M14 40H28"/><path d="M14 16H26" stroke="#22A06B"/></svg>
-        <h3>도면 작성</h3><p>기초 · 철골 설계도와 상세도를 작성하고, 발주처 코멘트에 맞춰 빠르게 개정합니다.</p></article>
+        <h3>도면 작성</h3><p>기초 · 철골 설계도와 상세도, 철골 Shop Drawing(MARVEL), 철근 상세도(ALLPLAN)를 작성하고 발주처 코멘트에 맞춰 빠르게 개정합니다.</p></article>
       <article class="svc rv"><span class="no">05</span>
         <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M10 6H42V46H10Z"/><path d="M16 12H36V20H16Z" stroke="#22A06B"/><path d="M16 28H20M24 28H28M32 28H36M16 34H20M24 34H28M32 34H36M16 40H20M24 40H28M32 40H36"/></svg>
         <h3>물량 산출</h3><p>입찰과 상세설계 단계에서 콘크리트 · 철근 · 철골 물량을 산출하고 근거와 함께 제출합니다.</p></article>
       <article class="svc rv"><span class="no">06</span>
         <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M26 6L44 16V36L26 46L8 36V16Z"/><path d="M8 16L26 26L44 16M26 26V46"/><path d="M26 26L44 16" stroke="#22A06B"/></svg>
-        <h3>3D Modeling</h3><p>토목 · 철골 3D 모델을 구축해 배관 · 기계와의 간섭을 미리 확인하고 협업을 돕습니다.</p></article>
+        <h3>3D Modeling</h3><p>PDMS · E3D · SP3D · Tekla로 토목 · 철골 3D 모델을 구축해 배관 · 기계와의 간섭을 미리 확인하고 협업을 돕습니다.</p></article>
     </div>
   </div>
 </section>
@@ -513,22 +547,69 @@ button{font:inherit;cursor:pointer}
 <section class="sectors grid-light" id="sectors">
   <div class="wrap">
     <div class="sec-head rv"><p class="en">PLANT SECTORS</p><h2>플랜트 분야</h2><span class="slash"></span>
-      <p class="desc">설비가 다르면 하중도, 기준도 다릅니다. 세 가지 플랜트 분야에서 쌓은 경험으로 설계합니다.</p></div>
+      <p class="desc">설비가 다르면 하중도, 기준도 다릅니다. 발전 · 화공 · GAS 세 분야에서 쌓은 경험으로 최적의 토목 · 철골 설계를 제공합니다.</p></div>
     <div class="sec-grid">
       <article class="sector rv">
-        <div class="pic"><span>POWER</span><img src="img/power.jpg" alt="가스복합화력 발전소 설비"></div>
-        <div class="bd"><h3>발전 플랜트</h3><p>복합화력(CCGT), 태양광, 원자력 관련 시설의 기초와 구조물을 설계합니다.</p></div>
+        <div class="pic"><span>POWER</span><img src="img/power.jpg" alt="복합화력 발전소 조감도"></div>
+        <div class="bd"><h3>발전 플랜트</h3><p class="tags">복합화력 · SMR · 원전</p><p>복합화력(CCGT) · 열병합 발전소의 GTG · STG 진동기초와 구조물, SMR(소형 모듈 원전)과 원전 구조물을 설계합니다.</p></div>
       </article>
       <article class="sector rv">
-        <div class="pic"><span>PETROCHEMICAL</span><img src="img/petro.jpg" alt="정유·석유화학 단지의 냉각탑과 굴뚝"></div>
-        <div class="bd"><h3>화공 플랜트</h3><p>석유화학 · 화학 설비의 장비 기초, 파이프랙, 철골 구조물을 설계합니다.</p></div>
+        <div class="pic"><span>PETROCHEMICAL</span><img src="img/petro.jpg" alt="프리캐스트 콘크리트 파이프랙 시공 현장"></div>
+        <div class="bd"><h3>화공 플랜트</h3><p class="tags">Module · PC</p><p>정유 · 석유화학 설비의 모듈 구조물(Module)과 프리캐스트 콘크리트(PC) 파이프랙, 장비 기초를 설계합니다.</p></div>
       </article>
       <article class="sector rv">
-        <div class="pic"><span>OIL &amp; GAS</span><img src="img/gas.jpg" alt="가스 저장 탱크 단지"></div>
-        <div class="bd"><h3>Gas Plant</h3><p>가스 처리시설과 저장 탱크 기초 등 Oil &amp; Gas 구조물을 설계합니다.</p></div>
+        <div class="pic"><span>GAS</span><img src="img/gas.jpg" alt="LNG 설비 철골 구조 3D 모델"></div>
+        <div class="bd"><h3>GAS 플랜트</h3><p class="tags">LNG · 수전해</p><p>LNG 터미널과 저장 탱크 기초, 수전해(그린수소) 설비의 토목 · 철골 구조물을 설계합니다.</p></div>
       </article>
     </div>
-    <p class="regions rv">국내는 물론 <b>중동 · 아시아 · 미주</b> 해외 플랜트 프로젝트를 수행합니다.</p>
+    <p class="regions rv">국내는 물론 <b>중동 · 아시아 · 미주 · 유럽 16개국</b>에서 해외 플랜트 프로젝트를 수행했습니다.</p>
+  </div>
+</section>
+
+<!-- ───────── RECORDS ───────── -->
+<section class="records" id="records">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="en">TRACK RECORD</p><h2>주요 실적</h2><span class="slash"></span>
+      <p class="desc">발전 73건, LNG 13건, 모듈 22건. 국내외 주요 EPC사와 함께 수행한 대표 프로젝트입니다.</p></div>
+    <div class="rec-sum rv">
+      <div><b>73</b><span>발전 플랜트</span></div>
+      <div><b>13</b><span>LNG 플랜트</span></div>
+      <div><b>22</b><span>모듈 프로젝트</span></div>
+      <div><b>59%</b><span>해외 비중 (발전 · LNG)</span></div>
+    </div>
+    <div class="rec-grid">
+      <article class="rec rv"><h3>발전 <small>복합화력 · SMR · 원전</small></h3><ul>
+        <li><b>Qatar Facility E IWPP</b><span>카타르 · 삼성물산 · 2024~</span></li>
+        <li><b>KSA Jubail Cogen</b><span>사우디아라비아 · 삼성물산 · 2024~</span></li>
+        <li><b>Amiral Cogen IPP</b><span>사우디아라비아 · 삼성물산 · 2024~</span></li>
+        <li><b>Kozienice Gas Power Plant</b><span>폴란드 · 포스코이앤씨 · 2024</span></li>
+        <li><b>음성 천연가스발전소 1 · 2호기</b><span>한국 · 포스코이앤씨 · 2022~</span></li>
+        <li><b>SMR 160 소형 모듈 원전 설계</b><span>미국 · 현대건설 · 2023</span></li>
+        <li><b>원전 토목 구조설계 시스템 구축</b><span>한국 · 한국전력기술 (KOPEC)</span></li>
+        <li><b>Pulau Indah 복합화력</b><span>말레이시아 · 포스코이앤씨 · 2021</span></li>
+      </ul></article>
+      <article class="rec rv"><h3>LNG <small>터미널 · 저장 탱크</small></h3><ul>
+        <li><b>동북아 LNG HUB 터미널 1-2단계</b><span>한국 · GS건설</span></li>
+        <li><b>광양 LNG 터미널 #7, 8 탱크 증설</b><span>한국 · 포스코건설</span></li>
+        <li><b>보령 LNG Terminal</b><span>한국 · GS건설 · SK건설</span></li>
+        <li><b>Qatar NFE LNG</b><span>카타르 · 삼성물산</span></li>
+        <li><b>Thi Vai LNG Terminal</b><span>베트남 · 삼성물산</span></li>
+        <li><b>Gulf MTP LNG Receiving Terminal</b><span>태국 · 포스코건설</span></li>
+        <li><b>Bahrain LNGIT</b><span>바레인 · GS건설</span></li>
+        <li><b>Venture Global LNG</b><span>미국 · UOP</span></li>
+      </ul></article>
+      <article class="rec rv"><h3>모듈 <small>Onshore · Offshore Module</small></h3><ul>
+        <li><b>FGIP Project PAS Module</b><span>GS건설 · 2024</span></li>
+        <li><b>Wabash 암모니아 Project</b><span>삼성E&amp;A · 2024</span></li>
+        <li><b>UOP LANAZ Modular Project</b><span>UOP · 2019</span></li>
+        <li><b>MODEC Sepia · Libra FPSO</b><span>UOP · 2017~2018</span></li>
+        <li><b>현대오일뱅크 ORP Project</b><span>UOP · 2018</span></li>
+        <li><b>Ensyn Georgia Bio-Refinery</b><span>미국 · UOP · 2018</span></li>
+        <li><b>Offshore Modular (SRU) 국책과제</b><span>산업통상자원부 · 2018</span></li>
+        <li><b>한화토탈 ORPU Modular</b><span>UOP · 2017</span></li>
+      </ul></article>
+    </div>
+    <p class="clients rv"><b>주요 발주처</b> 삼성물산 · GS건설 · 포스코이앤씨 · 두산에너빌리티 · SK에코플랜트 · HD현대중공업 · 한화 · 현대건설 · 삼성E&amp;A · UOP</p>
   </div>
 </section>
 
@@ -538,13 +619,18 @@ button{font:inherit;cursor:pointer}
     <div class="sec-head rv"><p class="en">ENGINEERING AUTOMATION</p><h2>설계 자동화</h2><span class="slash"></span></div>
     <div class="auto-body">
       <div class="auto-txt rv">
-        <p class="lead">같은 계산을 두 번 하지 않도록, <em>도구를 직접 만듭니다.</em></p>
-        <p class="b">현업 엔지니어가 설계 경험을 코드로 옮겨 자체 자동화 프로그램을 개발합니다. 계산 로직이 표준화되니 결과가 일정하고, 검토자는 숫자 대신 판단에 집중할 수 있습니다.</p>
+        <p class="lead">설계 자동화로 <em>생산성을 높입니다.</em></p>
+        <p class="b">현업 엔지니어가 설계 경험을 코드로 옮겨 자체 자동화 프로그램을 개발합니다. 2015년 플랜트 토목 기초 해석 · 설계 프로그램 iCAS를 등록했고, 부설 연구소에서 도구를 계속 넓혀가고 있습니다.</p>
         <ul class="steps">
-          <li><span>01</span>Base Plate · 앵커볼트 설계 자동화</li>
-          <li><span>02</span>하중 조합 입력과 구조계산서 생성</li>
-          <li><span>03</span>물량 산출까지 범위를 넓혀가는 중</li>
+          <li><span>01</span>iCAS 플랜트 기초 해석 · 설계와 물량 산출</li>
+          <li><span>02</span>Base Plate · 앵커볼트 설계 자동화</li>
+          <li><span>03</span>하중 조합 입력과 구조계산서 자동 생성</li>
         </ul>
+        <div class="auto-gain">
+          <div><b>설계 기간 단축</b><span>반복 계산과 입력을 자동화해 같은 인원으로 더 많은 설계를 처리합니다.</span></div>
+          <div><b>품질 균일화</b><span>표준화된 계산 로직으로 담당자와 관계없이 결과가 일정합니다.</span></div>
+          <div><b>검토 집중</b><span>아낀 시간을 엔지니어링 판단과 품질 검토에 다시 씁니다.</span></div>
+        </div>
       </div>
       <div class="console rv" aria-label="자동화 프로그램 실행 예시">
         <div class="bar"><i></i><i></i><i></i></div>
@@ -555,7 +641,7 @@ button{font:inherit;cursor:pointer}
           <p>› 앵커볼트 인장 · 전단 검토 ... OK</p>
           <p>› 판 두께 산정 ............... OK</p>
           <p>› 구조계산서 생성 ............ report.pdf</p>
-          <p class="ok">✓ 검토 완료 — 수작업 대비 반복 입력 없음</p>
+          <p class="ok">✓ 검토 완료 — 반복 입력 없이 계산서까지 자동 생성</p>
         </div>
       </div>
     </div>
@@ -566,43 +652,27 @@ button{font:inherit;cursor:pointer}
 <section class="ci" id="ci">
   <div class="wrap">
     <div class="sec-head rv"><p class="en">BRAND IDENTITY</p><h2>CI 소개</h2><span class="slash"></span>
-      <p class="desc">구조의 기본 단위인 H형강과 연결부를 잇는 거셋 플레이트로 만든 심볼입니다.</p></div>
+      <p class="desc">파랑 · 노랑 · 초록 세 개의 블록이 서로 기대어 선 심볼입니다.</p></div>
     <div class="ci-cards">
       <div class="ci-card rv"><span class="lbl">심볼마크</span>
-        <svg class="sym" viewBox="0 0 190 148" style="color:#0E1A15"><use href="#mark" x="47" y="26" width="96" height="96"/></svg>
+        <img class="sym-img" src="img/symbol.png" alt="STRUTech 심볼마크">
       </div>
       <div class="ci-card rv"><span class="lbl">그리드 시스템</span>
-        <svg class="sym" viewBox="0 0 190 148" fill="none">
-          <g stroke="#D3DED8" stroke-width=".8">
-            <path d="M47 26V122M59 26V122M71 26V122M83 26V122M95 26V122M107 26V122M119 26V122M131 26V122M143 26V122"/>
-            <path d="M47 26H143M47 38H143M47 50H143M47 62H143M47 74H143M47 86H143M47 98H143M47 110H143M47 122H143"/>
-          </g>
-          <g fill="none" stroke="#0E1A15" stroke-width="1.2"><rect x="57" y="40" width="76" height="12"/><rect x="57" y="96" width="76" height="12"/><rect x="89" y="52" width="12" height="44"/></g>
-          <path d="M63 91H84V58Z" stroke="#22A06B" stroke-width="1.2"/>
-          <g stroke="#22A06B" stroke-width=".8"><path d="M57 132H133M57 128V136M133 128V136"/></g>
-          <text x="95" y="146" font-size="8" text-anchor="middle" fill="#999" font-family="Space Grotesk">1u = 1/12</text>
-        </svg>
+        <div class="ci-grid"><img src="img/symbol.png" alt="" aria-hidden="true"></div>
       </div>
     </div>
-    <p class="ci-desc rv">상 · 하부 플랜지와 웨브는 흔들림 없는 기술력을, 초록색 거셋 플레이트는 사람과 기술, 고객과 프로젝트를 단단히 잇는 스트루테크의 역할을 뜻합니다. 심볼과 워드마크는 정해진 비율을 지켜 사용합니다.</p>
+    <p class="ci-desc rv">높이가 다른 세 블록이 서로를 받치며 하나의 구조물로 서는 모습은, 각 분야의 엔지니어링이 맞물려 안정된 구조를 만드는 스트루테크의 일을 뜻합니다. 심볼과 워드마크는 정해진 비율을 지켜 사용합니다.</p>
     <div class="ci-cards">
-      <div class="ci-card ci-wide rv"><span class="lbl">시그니처<small>국문 · 영문 조합</small></span>
-        <svg class="sig" id="signature" viewBox="0 0 520 49" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(0,0.5) scale(1)">
-            <rect x="5" y="7" width="38" height="6" fill="#0E1A15"/><rect x="5" y="35" width="38" height="6" fill="#0E1A15"/><rect x="21" y="13" width="6" height="22" fill="#0E1A15"/><path d="M8 32.5H18.5V16Z" fill="#22A06B"/>
-          </g>
-          <text x="62" y="38" font-family="Space Grotesk, sans-serif" font-size="36" font-weight="700" fill="#0E1A15" letter-spacing="1">STRU<tspan font-weight="400">Tech</tspan></text>
-          <rect x="262" y="8" width="2" height="34" fill="#D3DED8"/>
-          <text x="286" y="23" font-family="Noto Sans KR, sans-serif" font-size="17" font-weight="700" fill="#0E1A15">주식회사 스트루테크날로지</text>
-          <text x="286" y="43" font-family="Space Grotesk, sans-serif" font-size="13" fill="#666" letter-spacing="3">STRUTECHNOLOGY CO., LTD.</text>
-        </svg>
+      <div class="ci-card ci-wide rv"><span class="lbl">시그니처<small>심볼 + 로고타입</small></span>
+        <img class="sig" id="signature" src="img/logo.png" alt="STRUTech C/A System &amp; Engineering 시그니처">
         <button class="dl" id="dl" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3V13M5 9L10 14L15 9M3 17H17"/></svg>다운로드</button>
       </div>
     </div>
     <div class="palette rv">
-      <div class="chip"><i style="background:#0E1A15"></i><div>STRU Forest<span>#0E1A15</span></div></div>
-      <div class="chip"><i style="background:#22A06B"></i><div>Gusset Green<span>#22A06B</span></div></div>
-      <div class="chip"><i style="background:#F1F5F2"></i><div>Blueprint Paper<span>#F1F5F2</span></div></div>
+      <div class="chip"><i style="background:#156D9D"></i><div>STRU Blue<span>#156D9D</span></div></div>
+      <div class="chip"><i style="background:#E3C00E"></i><div>STRU Yellow<span>#E3C00E</span></div></div>
+      <div class="chip"><i style="background:#4E8B3E"></i><div>STRU Green<span>#4E8B3E</span></div></div>
+      <div class="chip"><i style="background:#222222"></i><div>STRU Black<span>#222222</span></div></div>
     </div>
   </div>
 </section>
@@ -631,8 +701,8 @@ button{font:inherit;cursor:pointer}
       <ul class="f-links"><li><a href="#intro">회사소개</a></li><li><a href="#services">사업분야</a></li><li><a href="#sectors">플랜트 분야</a></li><li><a href="#automation">설계 자동화</a></li><li><a href="#" class="bold">개인정보처리방침</a></li></ul>
       <ul class="f-links"><li><a href="#">이메일무단수집거부</a></li><li><a href="#contact">문의하기</a></li><li><a href="#ci">CI 다운로드</a></li></ul>
       <p class="f-info">
-        <span class="ln">대표이사 최종범</span><span class="sep">|</span><span class="ln">대표전화 [대표 전화번호]</span><span class="sep">|</span><span class="ln">이메일 jbchoe@stru-tech.com</span><br>
-        <span class="ln">서울특별시 [상세 주소]</span><span class="sep">|</span><span class="ln">사업자등록번호 [사업자등록번호]</span><br>
+        <span class="ln">대표이사 최종범</span><span class="sep">|</span><span class="ln">대표전화 02-2082-7791, 010-7700-6885</span><span class="sep">|</span><span class="ln">이메일 jbchoe@stru-tech.com</span><br>
+        <span class="ln">서울시 금천구 가산디지털1로 212 코오롱디지털타워애스턴 1305호</span><span class="sep">|</span><span class="ln">사업자등록번호 214-88-22334</span><br>
         © 2026 Strutechnology Co., Ltd. All rights reserved.
       </p>
     </div>
@@ -642,15 +712,6 @@ button{font:inherit;cursor:pointer}
       <button class="top" type="button" id="toTop" aria-label="맨 위로">TOP</button>
     </div>
   </div>
-<div class="credits wrap">
-  <p>사진 출처 (Wikimedia Commons, 잘라내기 등 편집함) ·
-  <a href="https://commons.wikimedia.org/wiki/File:Wesseling_Refinery_at_Dusk,_March_2018.jpg" target="_blank" rel="noopener">메인 비주얼: Martin Falbisoner, CC BY-SA 4.0</a> ·
-  <a href="https://commons.wikimedia.org/wiki/File:Colonne_distillazione.jpg" target="_blank" rel="noopener">회사 개요: Luigi Chiesa, CC BY 3.0</a> ·
-  <a href="https://commons.wikimedia.org/wiki/File:Anacortes_Refinery_31911.JPG" target="_blank" rel="noopener">주요 현황: Walter Siegmund, CC BY-SA 3.0</a> ·
-  <a href="https://commons.wikimedia.org/wiki/File:Marmaraere%C4%9Flisi_Natural_Gas_Combined_Cycle_Power_Plant.jpg" target="_blank" rel="noopener">발전: Harald the Bard, CC BY-SA 4.0</a> ·
-  <a href="https://commons.wikimedia.org/wiki/File:Godorf_Cologne_Rhineland-Refinery-08.jpg" target="_blank" rel="noopener">화공: CEphoto, Uwe Aranas, CC BY-SA 3.0</a> ·
-  <a href="https://commons.wikimedia.org/wiki/File:Gas_storage_tanks_at_LNG_terminal_-_geograph.org.uk_-_1025438.jpg" target="_blank" rel="noopener">Gas: Robin Lucas, CC BY-SA 2.0</a></p>
-</div>
 </footer>
 
 <script>
@@ -676,7 +737,7 @@ button{font:inherit;cursor:pointer}
     e.target.classList.add('in'); io.unobserve(e.target);
     e.target.querySelectorAll('.count').forEach(c=>{
       const to=+c.dataset.to;let n=0;c.textContent='0';
-      const t=setInterval(()=>{c.textContent=++n;if(n>=to)clearInterval(t)},120);
+      const step=Math.max(1,Math.ceil(to/25));const t=setInterval(()=>{n=Math.min(to,n+step);c.textContent=n;if(n>=to)clearInterval(t)},50);
     });
     if(e.target.classList.contains('console')){
       e.target.querySelectorAll('.out p').forEach((p,i)=>setTimeout(()=>p.classList.add('show'),300+i*380));
@@ -694,12 +755,7 @@ button{font:inherit;cursor:pointer}
 
   // 시그니처 SVG 다운로드
   document.getElementById('dl').onclick=()=>{
-    const svg=document.getElementById('signature').cloneNode(true);
-    svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
-    svg.removeAttribute('class');svg.removeAttribute('id');
-    const blob=new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n'+svg.outerHTML],{type:'image/svg+xml'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='STRUTech_signature.svg';a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    const a=document.createElement('a');a.href=document.getElementById('signature').src;a.download='STRUTech_logo.png';document.body.appendChild(a);a.click();a.remove();
   };
 
   document.getElementById('jump').onchange=e=>{if(e.target.value)location.hash=e.target.value;e.target.value=''};
