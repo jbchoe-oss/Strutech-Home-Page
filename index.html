@@ -163,46 +163,34 @@ button{font:inherit;cursor:pointer}
 .regions b{color:var(--brand-dk)}
 
 /* ───────── AUTOMATION ───────── */
-.auto{background:var(--ink);color:#fff;padding:0 0 110px}
-.auto-body{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.auto-txt .lead{color:#fff}
-.auto-txt .lead em{color:var(--glow)}
-.auto-txt p.b{margin:0 0 14px;font-size:18px;line-height:28px;color:#BFD3C9}
-.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
-.steps li{display:flex;gap:14px;align-items:center;font-size:17px;color:#fff}
-.steps li span{font-family:var(--en);color:var(--brand);font-weight:700;width:28px}
-.console{background:#08110D;border:1px solid #24362E;font-family:var(--en);font-size:15px;line-height:2;color:#BFD3C9}
-.console .bar{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid #24362E}
-.console .bar i{width:10px;height:10px;border-radius:50%;background:#34493F}
-.console .bar i:first-child{background:var(--brand)}
-.console .out{padding:22px 26px 26px;min-height:300px}
-.console .out p{margin:0;opacity:0;transform:translateY(4px);transition:.35s}
-.console .out p.show{opacity:1;transform:none}
-.console .hl{color:var(--brand)}
-.console .ok{color:#C8F7DC}
-
-/* ───────── RECORDS ───────── */
-.records{padding-bottom:110px}
-.rec-sum{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--title);border-bottom:1px solid var(--line);margin-bottom:40px}
-.rec-sum div{padding:28px 10px;text-align:center}
-.rec-sum div+div{border-left:1px solid var(--line)}
-.rec-sum b{display:block;font-family:var(--en);font-size:48px;font-weight:600;line-height:1;color:var(--brand-dk)}
-.rec-sum span{display:block;margin-top:10px;font-size:16px;color:var(--title)}
-.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.rec{border:1px solid var(--line);padding:30px 28px}
-.rec h3{margin:0 0 16px;font-size:24px;font-weight:800;color:var(--title)}
-.rec h3 small{display:block;font-size:14px;font-weight:500;color:var(--brand-dk);margin-top:4px}
-.rec ul{list-style:none;margin:0;padding:0}
-.rec li{padding:11px 0;border-top:1px solid var(--line)}
-.rec li b{display:block;font-size:16px;font-weight:600;color:var(--title)}
-.rec li span{font-size:14px;color:var(--body)}
-.clients{margin:40px 0 0;text-align:center;font-size:16px;line-height:1.8;color:var(--body)}
-.clients b{color:var(--title);margin-right:12px}
-.sector .tags{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--brand-dk)}
-.auto-gain{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0}
-.auto-gain div{border:1px solid #24362E;padding:16px 14px;background:rgba(255,255,255,.03)}
-.auto-gain b{display:block;font-size:17px;color:var(--glow);margin-bottom:6px}
-.auto-gain span{font-size:14px;line-height:1.5;color:#BFD3C9}
+.auto{background-color:var(--paper);padding:0 0 110px}
+.auto-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.tool-list{display:grid;gap:10px}
+.tool{display:flex;gap:16px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);padding:18px 20px;color:var(--body);transition:border-color .2s,background .2s}
+.tool span{font-family:var(--en);font-weight:700;color:var(--brand-dk);width:26px;flex:none;padding-top:2px}
+.tool b{display:block;font-size:17px;font-weight:700;color:var(--title)}
+.tool small{display:block;margin-top:6px;font-size:14px;line-height:1.55;color:var(--body)}
+.tool:hover{border-color:var(--brand)}
+.tool.on{border-color:var(--brand);background:#fff;box-shadow:inset 4px 0 0 var(--brand)}
+.tool:focus-visible,.v-nav button:focus-visible{outline:2px solid var(--brand-dk);outline-offset:2px}
+.viewer{background:#fff;border:1px solid var(--line);position:sticky;top:calc(var(--hdr) + 20px)}
+.v-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);font-size:16px;color:var(--title)}
+.v-top span{font-family:var(--en);font-size:14px;color:var(--body)}
+.v-stage{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:#F7F9F8;padding:16px}
+.v-stage img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 6px 20px rgba(14,26,21,.12);transition:opacity .25s}
+.v-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 20px;border-top:1px solid var(--line)}
+.v-bot p{margin:0;font-size:15px;color:var(--title)}
+.v-nav{display:flex;align-items:center;gap:10px;flex:none}
+.v-nav button{width:44px;height:44px;border:1px solid var(--line);background:#fff;color:var(--title);font-family:var(--en);font-size:18px}
+.v-nav button:hover{border-color:var(--brand);color:var(--brand-dk)}
+.v-nav button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--brand)}
+.auto-gain{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 0}
+.auto-gain div{border:1px solid var(--line);padding:16px 14px;background:#fff}
+.auto-gain b{display:block;font-size:16px;color:var(--brand-dk);margin-bottom:6px}
+.auto-gain span{font-size:14px;line-height:1.5;color:var(--body)}
 
 /* ───────── 4. CI ───────── */
 .ci{background:var(--gray);padding-bottom:150px}
@@ -291,6 +279,7 @@ button{font:inherit;cursor:pointer}
   .rec-sum div:nth-child(3){border-left:0}
   .rec-sum div:nth-child(n+3){border-top:1px solid var(--line)}
   .auto-body{grid-template-columns:1fr}
+  .viewer{position:static}
   .ftr .wrap{grid-template-columns:1fr;gap:24px}
   .f-right{flex-direction:row;align-items:center}
   .contact .wrap{flex-direction:column;align-items:flex-start}
@@ -314,7 +303,10 @@ button{font:inherit;cursor:pointer}
   .intro{padding-bottom:72px}
   .intro-pic{height:300px}
   .lead{font-size:22px;line-height:32px;margin-bottom:28px}
-  .intro-txt p.b,.auto-txt p.b{font-size:16px;line-height:26px}
+  .intro-txt p.b{font-size:16px;line-height:26px}
+  .tool{padding:14px 14px}
+  .tool b{font-size:16px}
+  .v-bot{flex-direction:column;align-items:flex-start}
   .icons{grid-template-columns:1fr 1fr;gap:36px 12px}
   .icon-item .ico{height:80px}
   .icon-item .ico svg{width:56px;height:56px}
@@ -338,8 +330,6 @@ button{font:inherit;cursor:pointer}
   .sector .pic{height:180px}
   .regions{font-size:16px}
   .auto{padding-bottom:72px}
-  .console{font-size:13px}
-  .console .out{padding:18px;min-height:250px}
   .ci{padding-bottom:90px}
   .ci-cards{grid-template-columns:1fr;gap:16px}
   .ci-card{height:280px}
@@ -408,7 +398,7 @@ button{font:inherit;cursor:pointer}
       <li><a href="#automation">설계 자동화</a>
         <div class="mega"><div class="wrap">
           <div><h3>설계 자동화</h3><p class="m-desc">엔지니어가 직접 만든 도구로<br>설계 생산성을 높입니다.</p></div>
-          <ul><li><a href="#automation">생산성 향상</a></li><li><a href="#automation">iCAS 기초 설계</a></li><li><a href="#automation">Base Plate 설계</a></li></ul>
+          <ul><li><a href="#automation">iCAS</a></li><li><a href="#automation">물량산출</a></li><li><a href="#automation">Base Plate · 앵커볼트</a></li><li><a href="#automation">진동기초</a></li><li><a href="#automation">Wind · Seismic</a></li></ul>
           <a class="banner" href="#automation"><div class="b-body"><p>PRODUCTIVITY</p><strong>자체 개발 도구로<br>생산성을 높입니다</strong></div><div class="b-go">바로가기 <span>→</span></div><svg viewBox="0 0 48 48"><use href="#mark" style="color:#fff"/></svg></a>
         </div></div>
       </li>
@@ -614,34 +604,31 @@ button{font:inherit;cursor:pointer}
 </section>
 
 <!-- ───────── AUTOMATION ───────── -->
-<section class="auto dark grid-dark" id="automation">
+<section class="auto grid-light" id="automation">
   <div class="wrap">
-    <div class="sec-head rv"><p class="en">ENGINEERING AUTOMATION</p><h2>설계 자동화</h2><span class="slash"></span></div>
+    <div class="sec-head rv"><p class="en">ENGINEERING AUTOMATION</p><h2>설계 자동화</h2><span class="slash"></span>
+      <p class="desc">현업 엔지니어가 설계 경험을 코드로 옮겨 만든 자체 프로그램으로 설계 생산성을 높입니다.</p></div>
     <div class="auto-body">
       <div class="auto-txt rv">
-        <p class="lead">설계 자동화로 <em>생산성을 높입니다.</em></p>
-        <p class="b">현업 엔지니어가 설계 경험을 코드로 옮겨 자체 자동화 프로그램을 개발합니다. 2015년 플랜트 토목 기초 해석 · 설계 프로그램 iCAS를 등록했고, 부설 연구소에서 도구를 계속 넓혀가고 있습니다.</p>
-        <ul class="steps">
-          <li><span>01</span>iCAS 플랜트 기초 해석 · 설계와 물량 산출</li>
-          <li><span>02</span>Base Plate · 앵커볼트 설계 자동화</li>
-          <li><span>03</span>하중 조합 입력과 구조계산서 자동 생성</li>
-        </ul>
+        <div class="tool-list" role="tablist" aria-label="자동화 프로그램">
+          <button class="tool on" role="tab" aria-selected="true" data-tool="0"><span>01</span><div><b>iCAS · One Stop Solution</b><small>기초 구조해석 · 설계 · 물량산출 · 도면작성 · 3D CAD(E3D, S3D) 파일 생성</small></div></button>
+          <button class="tool" role="tab" aria-selected="false" data-tool="1"><span>02</span><div><b>물량산출</b><small>기초 콘크리트 · 철근 BOM 자동 산출과 엑셀 출력, STAAD.Pro 연동 철골 물량 집계</small></div></button>
+          <button class="tool" role="tab" aria-selected="false" data-tool="2"><span>03</span><div><b>Base Plate 및 앵커볼트 설계 자동화 (Web)</b><small>FEM 판 해석으로 지압 · 판 휨 · 리브 · 앵커를 검토하고 계산서를 자동 생성</small></div></button>
+          <button class="tool" role="tab" aria-selected="false" data-tool="3"><span>04</span><div><b>진동기초 해석 및 설계 자동화</b><small>GTG · STG · 압축기 진동기초의 정적 · 동적 해석과 설계</small></div></button>
+          <button class="tool" role="tab" aria-selected="false" data-tool="4"><span>05</span><div><b>기계 Wind and Seismic 계산 (Web)</b><small>KDS 41 12 00 풍하중, KDS 41 17 00 · KGS GC 203 지진하중을 장비별로 자동 계산</small></div></button>
+        </div>
         <div class="auto-gain">
           <div><b>설계 기간 단축</b><span>반복 계산과 입력을 자동화해 같은 인원으로 더 많은 설계를 처리합니다.</span></div>
           <div><b>품질 균일화</b><span>표준화된 계산 로직으로 담당자와 관계없이 결과가 일정합니다.</span></div>
           <div><b>검토 집중</b><span>아낀 시간을 엔지니어링 판단과 품질 검토에 다시 씁니다.</span></div>
         </div>
       </div>
-      <div class="console rv" aria-label="자동화 프로그램 실행 예시">
-        <div class="bar"><i></i><i></i><i></i></div>
-        <div class="out" id="console">
-          <p class="hl">$ strutech run base-plate</p>
-          <p>› 하중 조합 불러오기 ......... 12 cases</p>
-          <p>› 지압 응력 검토 ............. OK</p>
-          <p>› 앵커볼트 인장 · 전단 검토 ... OK</p>
-          <p>› 판 두께 산정 ............... OK</p>
-          <p>› 구조계산서 생성 ............ report.pdf</p>
-          <p class="ok">✓ 검토 완료 — 반복 입력 없이 계산서까지 자동 생성</p>
+      <div class="viewer rv" aria-live="polite">
+        <div class="v-top"><b id="vTitle">iCAS · One Stop Solution</b><span id="vCount">1 / 1</span></div>
+        <div class="v-stage"><img id="vImg" src="img/auto/icas-1.png" alt="iCAS 메인 화면"></div>
+        <div class="v-bot">
+          <p id="vCap">iCAS 메인 화면 · 작업 트리와 3D 모델</p>
+          <div class="v-nav"><button type="button" id="vPrev" aria-label="이전 이미지">←</button><span class="dots" id="vDots"></span><button type="button" id="vNext" aria-label="다음 이미지">→</button></div>
         </div>
       </div>
     </div>
@@ -739,9 +726,6 @@ button{font:inherit;cursor:pointer}
       const to=+c.dataset.to;let n=0;c.textContent='0';
       const step=Math.max(1,Math.ceil(to/25));const t=setInterval(()=>{n=Math.min(to,n+step);c.textContent=n;if(n>=to)clearInterval(t)},50);
     });
-    if(e.target.classList.contains('console')){
-      e.target.querySelectorAll('.out p').forEach((p,i)=>setTimeout(()=>p.classList.add('show'),300+i*380));
-    }
   }),{threshold:.2});
   document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
@@ -758,6 +742,32 @@ button{font:inherit;cursor:pointer}
     const a=document.createElement('a');a.href=document.getElementById('signature').src;a.download='STRUTech_logo.png';document.body.appendChild(a);a.click();a.remove();
   };
 
+
+  // 설계 자동화 프로그램 이미지 뷰어
+  const TOOLS=[
+    {t:'iCAS · One Stop Solution',i:[['icas-1','iCAS 메인 화면 · 작업 트리와 3D 모델']]},
+    {t:'물량산출',i:[['bom-1','기초 물량 산출 · 콘크리트 · 철근 BOM과 엑셀 출력'],['bom-2','철골 물량 산출 · STAAD.Pro Steel Take Off 자동 연동']]},
+    {t:'Base Plate 및 앵커볼트 설계 자동화 (Web)',i:[['bp-1','재료 물성 입력'],['bp-2','앵커볼트 종류 · 규격 설정'],['bp-3','기둥 배치(Structure Geometry) 입력'],['bp-4','페디스털 · 베이스플레이트 3D 모델'],['bp-5','웹 기반 Base Plate FEM 설계 검토']]},
+    {t:'진동기초 해석 및 설계 자동화',i:[['vib-1','진동기초 3D 모델과 작업 트리'],['vib-2','동적 하중(Unbalanced Force) 입력']]},
+    {t:'기계 Wind and Seismic 계산 (Web)',i:[['ws-1','풍하중 계산 · KDS 41 12 00:2022'],['ws-2','지진하중 계산 · KDS 41 17 00:2022']]}
+  ];
+  const toolBtns=[...document.querySelectorAll('.tool')];
+  const vImg=document.getElementById('vImg'),vTitle=document.getElementById('vTitle'),vCount=document.getElementById('vCount'),vCap=document.getElementById('vCap'),vDots=document.getElementById('vDots'),vPrev=document.getElementById('vPrev'),vNext=document.getElementById('vNext');
+  let tool=0,shot=0;
+  const src=n=>(window.AUTO_IMG&&AUTO_IMG[n])||'img/auto/'+n+'.png';
+  const show=()=>{
+    const T=TOOLS[tool],I=T.i[shot];
+    vImg.src=src(I[0]);vImg.alt=I[1];
+    vTitle.textContent=T.t;vCap.textContent=I[1];vCount.textContent=(shot+1)+' / '+T.i.length;
+    vDots.innerHTML=T.i.map((_,k)=>'<i class="'+(k===shot?'on':'')+'"></i>').join('');
+    vPrev.disabled=vNext.disabled=T.i.length<2;
+    toolBtns.forEach((b,k)=>{b.classList.toggle('on',k===tool);b.setAttribute('aria-selected',k===tool)});
+  };
+  toolBtns.forEach((b,k)=>b.addEventListener('click',()=>{tool=k;shot=0;show();if(innerWidth<=1024)document.querySelector('.viewer').scrollIntoView({behavior:'smooth',block:'nearest'})}));
+  vPrev.onclick=()=>{const n=TOOLS[tool].i.length;shot=(shot+n-1)%n;show()};
+  vNext.onclick=()=>{const n=TOOLS[tool].i.length;shot=(shot+1)%n;show()};
+  TOOLS.forEach(T=>T.i.forEach(I=>{const im=new Image();im.src=src(I[0])}));
+  show();
   document.getElementById('jump').onchange=e=>{if(e.target.value)location.hash=e.target.value;e.target.value=''};
   document.getElementById('toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 })();
