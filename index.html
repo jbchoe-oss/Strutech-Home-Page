@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200;400;500;600;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0E1A15; --ink2:#13241D; --title:#222; --body:#666; --line:#D3DED8;
-  --paper:#F1F5F2; --gray:#EAF1EC; --brand:#22A06B; --brand-dk:#137A4F; --glow:#8FE3B8;
+  --ink:#0B2235; --ink2:#10304A; --title:#222; --body:#666; --line:#D5DEE6;
+  --paper:#F2F6F9; --gray:#EBF1F6; --brand:#156D9D; --brand-dk:#0D4E6E; --glow:#8CC8EA;
   --hdr:110px; --wrap:1200px;
   --en:'Space Grotesk',sans-serif;
 }
@@ -24,7 +24,7 @@ button{font:inherit;cursor:pointer}
 .wrap{max-width:var(--wrap);margin:0 auto;position:relative}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .grid-dark{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:32px 32px}
-.grid-light{background-image:linear-gradient(rgba(14,26,21,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(14,26,21,.05) 1px,transparent 1px);background-size:32px 32px}
+.grid-light{background-image:linear-gradient(rgba(11,34,53,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(11,34,53,.05) 1px,transparent 1px);background-size:32px 32px}
 
 /* ───────── 0. HEADER ───────── */
 .hdr{position:fixed;inset:0 0 auto;height:var(--hdr);z-index:50;color:#fff;transition:background .25s,color .25s,box-shadow .25s}
@@ -48,7 +48,7 @@ button{font:inherit;cursor:pointer}
 .gnb>li>a::after{content:"";position:absolute;left:19px;right:19px;bottom:0;height:3px;background:var(--brand);transform:scaleX(0);transition:transform .2s}
 .gnb>li:hover>a::after,.gnb>li:focus-within>a::after{transform:scaleX(1)}
 .util{display:flex;align-items:center;gap:14px;width:220px;justify-content:flex-end}
-.util .cta{background:var(--brand);color:var(--ink);font-weight:700;font-size:15px;padding:11px 18px}
+.util .cta{background:var(--brand);color:#fff;font-weight:700;font-size:15px;padding:11px 18px}
 .util .lang{font-family:var(--en);font-size:14px;opacity:.8}
 .mega{position:absolute;left:0;right:0;top:var(--hdr);height:330px;background:#fff;color:var(--title);border-top:1px solid var(--line);box-shadow:0 20px 30px -20px rgba(0,0,0,.25);visibility:hidden;opacity:0;transform:translateY(-6px);transition:.2s}
 .gnb>li:hover .mega,.gnb>li:focus-within .mega{visibility:visible;opacity:1;transform:none}
@@ -63,7 +63,7 @@ button{font:inherit;cursor:pointer}
 .banner .b-body{flex:1;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:8px;position:relative;z-index:1}
 .banner .b-body p{margin:0;font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(--glow)}
 .banner .b-body strong{font-size:20px;line-height:1.4}
-.banner .b-go{height:44px;background:var(--brand);color:var(--ink);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:relative;z-index:1}
+.banner .b-go{height:44px;background:var(--brand);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:relative;z-index:1}
 .banner svg{position:absolute;right:-20px;top:-10px;width:200px;opacity:.12}
 .burger{display:none;width:44px;height:44px;background:none;border:0;color:inherit;padding:10px}
 .burger span{display:block;height:2px;background:currentColor;margin:5px 0;transition:.2s}
@@ -75,23 +75,23 @@ button{font:inherit;cursor:pointer}
 .drawer summary::-webkit-details-marker{display:none}
 .drawer summary::after{content:"+";font-family:var(--en);color:var(--brand);font-size:24px}
 .drawer details[open] summary::after{content:"−"}
-.drawer details a{display:block;padding:9px 0 9px 12px;color:#BFD3C9;font-size:16px}
+.drawer details a{display:block;padding:9px 0 9px 12px;color:#C3D3E0;font-size:16px}
 .drawer details div{padding-bottom:14px}
-.drawer .cta{display:block;text-align:center;margin-top:28px;background:var(--brand);color:var(--ink);font-weight:700;padding:16px}
+.drawer .cta{display:block;text-align:center;margin-top:28px;background:var(--brand);color:#fff;font-weight:700;padding:16px}
 
 /* ───────── 1. HERO ───────── */
 .hero{height:570px;background:var(--ink);color:#fff;position:relative;overflow:hidden}
 .hero .bg{position:absolute;inset:0;background:url(img/hero.jpg) center 60%/cover no-repeat}
-.hero .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 45%,rgba(14,26,21,.6),transparent 100%),linear-gradient(180deg,rgba(14,26,21,.6),rgba(14,26,21,.45) 45%,rgba(14,26,21,.8))}
+.hero .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 45%,rgba(11,34,53,.6),transparent 100%),linear-gradient(180deg,rgba(11,34,53,.6),rgba(11,34,53,.45) 45%,rgba(11,34,53,.8))}
 .hero .txt{position:relative;z-index:1;padding-top:200px;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .hero .eyebrow{margin:0 0 18px;font-family:var(--en);font-size:15px;letter-spacing:.3em;color:var(--glow)}
 .hero h1{margin:0;font-size:55px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
-.hero .sub{margin:20px 0 0;font-size:18px;line-height:28px;color:#E4EEE8}
-.tabbar{position:relative;z-index:2;margin-top:-80px;height:80px;background:rgba(14,26,21,.55);backdrop-filter:blur(6px);border-top:1px solid rgba(255,255,255,.12)}
+.hero .sub{margin:20px 0 0;font-size:18px;line-height:28px;color:#E4ECF3}
+.tabbar{position:relative;z-index:2;margin-top:-80px;height:80px;background:rgba(11,34,53,.55);backdrop-filter:blur(6px);border-top:1px solid rgba(255,255,255,.12)}
 .tabbar .wrap{display:flex;height:100%}
-.tabbar a{flex:1;display:flex;align-items:center;justify-content:center;color:#D3DED8;font-size:17px;border-right:1px solid rgba(255,255,255,.1);white-space:nowrap;transition:background .2s}
+.tabbar a{flex:1;display:flex;align-items:center;justify-content:center;color:#D5DEE6;font-size:17px;border-right:1px solid rgba(255,255,255,.1);white-space:nowrap;transition:background .2s}
 .tabbar a:first-child{border-left:1px solid rgba(255,255,255,.1)}
-.tabbar a:hover,.tabbar a.on{background:var(--brand);color:var(--ink);font-weight:700}
+.tabbar a:hover,.tabbar a.on{background:var(--brand);color:#fff;font-weight:700}
 
 /* ───────── 공통 섹션 제목 ───────── */
 .sec-head{text-align:center;padding:100px 0 55px}
@@ -110,9 +110,9 @@ button{font:inherit;cursor:pointer}
 .intro-pic{position:relative;background:var(--ink);overflow:visible}
 .intro-pic .art{position:absolute;inset:0;overflow:hidden}
 .intro-pic .art img{width:100%;height:100%;object-fit:cover}
-.intro-pic .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(14,26,21,.75))}
+.intro-pic .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,34,53,.75))}
 .intro-pic .tri{position:absolute;left:-28px;top:-28px;width:120px;height:120px;z-index:2}
-.intro-pic .cap{position:absolute;left:30px;bottom:28px;z-index:2;font-family:var(--en);font-size:13px;letter-spacing:.2em;color:#DCE8E1}
+.intro-pic .cap{position:absolute;left:30px;bottom:28px;z-index:2;font-family:var(--en);font-size:13px;letter-spacing:.2em;color:#DCE6EE}
 .intro-txt{padding:100px 0 0 30px}
 .lead{margin:0 0 45px;font-size:30px;line-height:40px;font-weight:400;color:var(--title);letter-spacing:-.02em}
 .lead em{font-style:normal;color:var(--brand-dk);font-weight:600}
@@ -120,7 +120,7 @@ button{font:inherit;cursor:pointer}
 
 /* ───────── 3. KEY FACTS ───────── */
 .facts{background:var(--ink2) url(img/facts.jpg) center/cover no-repeat;color:#fff;position:relative;overflow:hidden}
-.facts::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,21,.86),rgba(14,26,21,.78) 50%,rgba(14,26,21,.9))}
+.facts::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(11,34,53,.9),rgba(13,78,110,.82) 55%,rgba(21,109,157,.78))}
 .facts>*{position:relative}
 .facts-a{min-height:740px;padding-bottom:60px}
 .icons{display:grid;grid-template-columns:repeat(4,201px);gap:29px;justify-content:center;text-align:center}
@@ -153,14 +153,39 @@ button{font:inherit;cursor:pointer}
 .sector .pic{height:220px;background:var(--ink);position:relative}
 .sector .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .sector:hover .pic img{transform:scale(1.04)}
+.slides img{position:absolute;inset:0;opacity:0;transition:opacity .8s,transform .5s}
+.slides img.on{opacity:1}
+.slides .sl-cap{position:absolute;z-index:1;left:24px;bottom:16px;font-size:13px;font-weight:600;color:#fff;background:rgba(11,34,53,.7);padding:4px 10px}
+.slides .sl-dots{position:absolute;z-index:1;right:18px;bottom:20px;display:flex;gap:6px}
+.slides .sl-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5)}
+.slides .sl-dots i.on{background:#fff}
 .sector .pic{overflow:hidden}
-.sector .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,21,.55),transparent 45%)}
+.sector .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,34,53,.55),transparent 45%)}
 .sector .pic span{position:absolute;z-index:1;left:24px;top:20px;font-family:var(--en);font-size:13px;letter-spacing:.2em;color:var(--glow)}
 .sector .bd{padding:28px 28px 32px}
 .sector h3{margin:0 0 10px;font-size:24px;font-weight:800;color:var(--title)}
 .sector p{margin:0;font-size:16px;line-height:26px}
 .regions{margin:40px 0 0;text-align:center;font-size:18px;color:var(--title)}
 .regions b{color:var(--brand-dk)}
+
+/* ───────── RECORDS ───────── */
+.records{padding-bottom:110px}
+.rec-sum{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--title);border-bottom:1px solid var(--line);margin-bottom:40px}
+.rec-sum div{padding:28px 10px;text-align:center}
+.rec-sum div+div{border-left:1px solid var(--line)}
+.rec-sum b{display:block;font-family:var(--en);font-size:48px;font-weight:600;line-height:1;color:var(--brand-dk)}
+.rec-sum span{display:block;margin-top:10px;font-size:16px;color:var(--title)}
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.rec{border:1px solid var(--line);padding:30px 28px}
+.rec h3{margin:0 0 16px;font-size:24px;font-weight:800;color:var(--title)}
+.rec h3 small{display:block;font-size:14px;font-weight:500;color:var(--brand-dk);margin-top:4px}
+.rec ul{list-style:none;margin:0;padding:0}
+.rec li{padding:11px 0;border-top:1px solid var(--line)}
+.rec li b{display:block;font-size:16px;font-weight:600;color:var(--title)}
+.rec li span{font-size:14px;color:var(--body)}
+.clients{margin:40px 0 0;text-align:center;font-size:16px;line-height:1.8;color:var(--body)}
+.clients b{color:var(--title);margin-right:12px}
+.sector .tags{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--brand-dk)}
 
 /* ───────── AUTOMATION ───────── */
 .auto{background-color:var(--paper);padding:0 0 110px}
@@ -176,8 +201,8 @@ button{font:inherit;cursor:pointer}
 .viewer{background:#fff;border:1px solid var(--line);position:sticky;top:calc(var(--hdr) + 20px)}
 .v-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);font-size:16px;color:var(--title)}
 .v-top span{font-family:var(--en);font-size:14px;color:var(--body)}
-.v-stage{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:#F7F9F8;padding:16px}
-.v-stage img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 6px 20px rgba(14,26,21,.12);transition:opacity .25s}
+.v-stage{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:#F7F9FB;padding:16px}
+.v-stage img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 6px 20px rgba(11,34,53,.12);transition:opacity .25s}
 .v-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 20px;border-top:1px solid var(--line)}
 .v-bot p{margin:0;font-size:15px;color:var(--title)}
 .v-nav{display:flex;align-items:center;gap:10px;flex:none}
@@ -196,7 +221,7 @@ button{font:inherit;cursor:pointer}
 .ci{background:var(--gray);padding-bottom:150px}
 .ci .sec-head{padding:100px 0 80px}
 .ci-cards{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.ci-card{background:#fff;border:1px solid #E0E2DE;height:296px;position:relative;display:flex;align-items:center;justify-content:center}
+.ci-card{background:#fff;border:1px solid #DFE3E8;height:296px;position:relative;display:flex;align-items:center;justify-content:center}
 .ci-card .lbl{position:absolute;left:20px;top:20px;font-size:22px;font-weight:600;color:var(--title)}
 .ci-card .lbl small{display:block;font-size:15px;font-weight:400;color:#999;margin-top:4px}
 .ci-card .sym{width:190px;height:148px}
@@ -204,24 +229,44 @@ button{font:inherit;cursor:pointer}
 .ci-wide{grid-column:1/-1}
 .ci-wide .sig{width:520px;max-width:80%;height:auto}
 .ci-card .sym-img{height:190px;width:auto}
-.ci-grid{width:240px;height:240px;display:flex;align-items:center;justify-content:center;border:1px solid #C9D3CE;background-image:linear-gradient(#E1E8E4 1px,transparent 1px),linear-gradient(90deg,#E1E8E4 1px,transparent 1px);background-size:20px 20px;background-position:-1px -1px;position:relative}
+.ci-grid{width:240px;height:240px;display:flex;align-items:center;justify-content:center;border:1px solid #CBD6E0;background-image:linear-gradient(#E1E8EF 1px,transparent 1px),linear-gradient(90deg,#E1E8EF 1px,transparent 1px);background-size:20px 20px;background-position:-1px -1px;position:relative}
 .ci-grid img{height:200px;width:auto;opacity:.92}
 .ci-grid::after{content:"1u = 1/12";position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-family:var(--en);font-size:12px;color:#999}
 .dl{position:absolute;right:0;bottom:0;width:105px;height:76px;background:var(--ink);color:#fff;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px}
-.dl:hover{background:var(--brand);color:var(--ink)}
+.dl:hover{background:var(--brand);color:#fff}
 .dl svg{width:20px;height:20px}
 .palette{display:flex;justify-content:center;gap:28px;margin-top:40px;flex-wrap:wrap}
 .chip{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--title)}
 .chip i{width:44px;height:44px;border:1px solid rgba(0,0,0,.08)}
 .chip span{font-family:var(--en);color:#999;display:block;font-size:13px}
 
+/* ───────── CERTIFICATIONS ───────── */
+.certs{padding-bottom:110px}
+.cert-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.cert{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:1px solid var(--line);padding:16px 14px 18px;color:var(--body);transition:border-color .2s,transform .2s}
+.cert:hover{border-color:var(--brand);transform:translateY(-3px)}
+.cert:focus-visible{outline:2px solid var(--brand-dk);outline-offset:2px}
+.c-img{width:100%;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;background:var(--paper);margin-bottom:14px}
+.c-img img{max-width:92%;max-height:94%;box-shadow:0 4px 14px rgba(11,34,53,.15)}
+.cert b{font-size:15px;font-weight:700;color:var(--title);line-height:1.4}
+.cert small{margin-top:4px;font-size:13px;color:var(--body)}
+.lightbox{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;margin:0}
+.lightbox::backdrop{background:rgba(11,34,53,.85)}
+.lightbox[open]{display:flex;align-items:center;justify-content:center;gap:16px}
+.lightbox figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-height:92vh}
+.lightbox img{max-width:min(86vw,760px);max-height:82vh;background:#fff}
+.lightbox figcaption{color:#fff;font-size:16px}
+.lb-close{position:fixed;top:16px;right:20px;width:48px;height:48px;border:0;background:none;color:#fff;font-size:36px;line-height:1}
+.lb-nav{width:48px;height:48px;flex:none;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:20px}
+.lb-nav:hover,.lb-close:hover{color:var(--glow);border-color:var(--glow)}
+
 /* ───────── CONTACT ───────── */
-.contact{background:var(--brand);color:var(--ink)}
+.contact{background:linear-gradient(110deg,var(--ink) 0%,#0D4E6E 100%);color:#fff}
 .contact .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:90px 0}
 .contact h2{margin:0;font-size:42px;font-weight:800;line-height:1.3;letter-spacing:-.02em}
-.contact p{margin:16px 0 0;font-size:18px;line-height:28px}
-.contact a.mail{flex:none;background:var(--ink);color:#fff;font-weight:700;font-size:17px;padding:20px 32px;display:flex;gap:12px;align-items:center}
-.contact a.mail:hover{background:#000}
+.contact p{margin:16px 0 0;font-size:18px;line-height:28px;color:#C3D3E0}
+.contact a.mail{flex:none;background:#fff;color:var(--ink);font-weight:700;font-size:17px;padding:20px 32px;display:flex;gap:12px;align-items:center}
+.contact a.mail:hover{background:var(--glow)}
 .gap150{height:150px;background:#fff}
 
 /* ───────── 5. FOOTER ───────── */
@@ -259,7 +304,7 @@ button{font:inherit;cursor:pointer}
   :root{--hdr:68px}
   .gnb,.util .lang,.util .cta{display:none}
   .burger{display:block}
-  .hdr{background:rgba(14,26,21,.9);color:#fff;backdrop-filter:blur(6px)}
+  .hdr{background:rgba(11,34,53,.9);color:#fff;backdrop-filter:blur(6px)}
   .hdr.solid,.hdr:hover{background:#fff;color:var(--title)}
   .logo svg.mark{width:34px;height:34px}
   .logo-img{height:40px}
@@ -275,6 +320,7 @@ button{font:inherit;cursor:pointer}
   .facts-a{min-height:0}
   .svc-grid,.sec-grid{grid-template-columns:repeat(2,1fr)}
   .rec-grid{grid-template-columns:1fr}
+  .cert-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .rec-sum{grid-template-columns:repeat(2,1fr)}
   .rec-sum div:nth-child(3){border-left:0}
   .rec-sum div:nth-child(n+3){border-top:1px solid var(--line)}
@@ -324,6 +370,13 @@ button{font:inherit;cursor:pointer}
   .rec-sum span{font-size:14px}
   .rec{padding:24px 20px}
   .auto-gain{grid-template-columns:1fr}
+  .certs{padding-bottom:72px}
+  .cert-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cert{padding:12px 10px 14px}
+  .cert b{font-size:14px}
+  .lb-nav{position:fixed;bottom:20px}
+  .lb-prev{left:20px}
+  .lb-next{right:20px}
   .svc-grid,.sec-grid{grid-template-columns:1fr;gap:16px}
   .svc{padding:28px 24px}
   .svc svg{margin:14px 0 14px;width:44px;height:44px}
@@ -361,7 +414,7 @@ button{font:inherit;cursor:pointer}
     <rect x="5" y="7" width="38" height="6" fill="currentColor"/>
     <rect x="5" y="35" width="38" height="6" fill="currentColor"/>
     <rect x="21" y="13" width="6" height="22" fill="currentColor"/>
-    <path d="M8 32.5H18.5V16Z" fill="#22A06B"/>
+    <path d="M8 32.5H18.5V16Z" fill="#156D9D"/>
   </symbol>
 </svg>
 
@@ -402,6 +455,13 @@ button{font:inherit;cursor:pointer}
           <a class="banner" href="#automation"><div class="b-body"><p>PRODUCTIVITY</p><strong>자체 개발 도구로<br>생산성을 높입니다</strong></div><div class="b-go">바로가기 <span>→</span></div><svg viewBox="0 0 48 48"><use href="#mark" style="color:#fff"/></svg></a>
         </div></div>
       </li>
+      <li><a href="#certs">인증 현황</a>
+        <div class="mega"><div class="wrap">
+          <div><h3>인증 현황</h3><p class="m-desc">사업 · 엔지니어링 등록과<br>품질경영 · 기업 인증 현황입니다.</p></div>
+          <ul><li><a href="#certs">사업 · 엔지니어링 등록</a></li><li><a href="#certs">ISO 9001 품질경영</a></li><li><a href="#certs">연구소 · 벤처 · Inno-Biz</a></li><li><a href="#certs">서비스표 (iCAS)</a></li></ul>
+          <a class="banner" href="#certs"><div class="b-body"><p>CERTIFICATIONS</p><strong>9건의 등록 · 인증으로<br>신뢰를 증명합니다</strong></div><div class="b-go">바로가기 <span>→</span></div><svg viewBox="0 0 48 48"><use href="#mark" style="color:#fff"/></svg></a>
+        </div></div>
+      </li>
       <li><a href="#contact">문의하기</a>
         <div class="mega"><div class="wrap">
           <div><h3>문의하기</h3><p class="m-desc">입찰 설계, 상세설계, 구조 검토 등<br>필요한 단계부터 이야기해 주세요.</p></div>
@@ -425,6 +485,7 @@ button{font:inherit;cursor:pointer}
   <details open><summary>회사소개</summary><div><a href="#intro">회사 개요</a><a href="#facts">주요 현황</a><a href="#ci">CI 소개</a></div></details>
   <details><summary>사업분야</summary><div><a href="#services">토목 구조해석</a><a href="#services">철골 구조해석</a><a href="#services">지반 해석</a><a href="#services">도면 · 물량 산출</a><a href="#services">3D Modeling</a></div></details>
   <details><summary>플랜트 분야</summary><div><a href="#sectors">발전 플랜트</a><a href="#sectors">화공 플랜트</a><a href="#sectors">GAS 플랜트</a><a href="#records">주요 실적</a></div></details>
+  <details><summary>인증 현황</summary><div><a href="#certs">인증 · 등록 현황</a></div></details>
   <details><summary>설계 자동화</summary><div><a href="#automation">자동화 개요</a><a href="#automation">Base Plate 설계</a></div></details>
   <a class="cta" href="#contact">프로젝트 문의하기</a>
 </nav>
@@ -442,7 +503,7 @@ button{font:inherit;cursor:pointer}
 </section>
 <nav class="tabbar" aria-label="섹션 바로가기">
   <div class="wrap">
-    <a href="#intro">회사 개요</a><a href="#facts">주요 현황</a><a href="#services">사업분야</a><a href="#sectors">플랜트 분야</a><a href="#records">주요 실적</a><a href="#automation">설계 자동화</a><a href="#ci">CI</a>
+    <a href="#intro">회사 개요</a><a href="#facts">주요 현황</a><a href="#services">사업분야</a><a href="#sectors">플랜트 분야</a><a href="#records">주요 실적</a><a href="#automation">설계 자동화</a><a href="#ci">CI</a><a href="#certs">인증 현황</a>
   </div>
 </nav>
 
@@ -452,7 +513,7 @@ button{font:inherit;cursor:pointer}
     <div class="sec-head rv"><p class="en">ABOUT STRUTECH</p><h2>회사 개요</h2><span class="slash"></span></div>
     <div class="intro-body">
       <div class="intro-pic rv" aria-hidden="true">
-        <svg class="tri" viewBox="0 0 120 120"><path d="M0 0H120L0 120Z" fill="#22A06B"/></svg>
+        <svg class="tri" viewBox="0 0 120 120"><path d="M0 0H120L0 120Z" fill="#156D9D"/></svg>
         <div class="art"><img src="img/intro.jpg" alt="플랜트 증류탑과 철골 플랫폼"></div>
         <span class="cap">COLUMNS · STEEL PLATFORMS</span>
       </div>
@@ -478,15 +539,15 @@ button{font:inherit;cursor:pointer}
           <h3>본사</h3><p>서울 금천구<br>가산디지털단지</p>
         </div>
         <div class="icon-item">
-          <div class="ico"><svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2"><path d="M14 14H66V22H44V58H66V66H14V58H36V22H14Z"/><path d="M20 54L32 40" stroke="#22A06B"/></svg></div>
+          <div class="ico"><svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2"><path d="M14 14H66V22H44V58H66V66H14V58H36V22H14Z"/><path d="M20 54L32 40" stroke="#156D9D"/></svg></div>
           <h3>전문 분야</h3><p>토목 · 철골<br>구조 설계</p>
         </div>
         <div class="icon-item">
-          <div class="ico"><svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2"><path d="M8 70H72"/><path d="M12 70V40L26 48V40L40 48V40L54 48V70"/><path d="M58 70V14H66V70"/><path d="M60 8C62 4 66 4 68 8" stroke="#22A06B"/></svg></div>
+          <div class="ico"><svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2"><path d="M8 70H72"/><path d="M12 70V40L26 48V40L40 48V40L54 48V70"/><path d="M58 70V14H66V70"/><path d="M60 8C62 4 66 4 68 8" stroke="#156D9D"/></svg></div>
           <h3>대상 플랜트</h3><p>발전 · 화공<br>GAS</p>
         </div>
         <div class="icon-item">
-          <div class="ico"><svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2"><circle cx="40" cy="40" r="28"/><path d="M12 40H68M40 12C30 22 30 58 40 68M40 12C50 22 50 58 40 68M18 26H62M18 54H62"/><circle cx="56" cy="30" r="3" fill="#22A06B" stroke="none"/></svg></div>
+          <div class="ico"><svg viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="2"><circle cx="40" cy="40" r="28"/><path d="M12 40H68M40 12C30 22 30 58 40 68M40 12C50 22 50 58 40 68M18 26H62M18 54H62"/><circle cx="56" cy="30" r="3" fill="#156D9D" stroke="none"/></svg></div>
           <h3>수행 지역</h3><p>중동 · 아시아<br>미주 · 유럽</p>
         </div>
       </div>
@@ -512,22 +573,22 @@ button{font:inherit;cursor:pointer}
       <p class="desc">하중 검토에서 시공용 도면까지, 구조 설계에 필요한 여섯 가지 일을 한 팀이 이어서 수행합니다.</p></div>
     <div class="svc-grid">
       <article class="svc rv"><span class="no">01</span>
-        <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M6 44H46"/><path d="M12 44V34H40V44"/><path d="M18 34V24H34V34"/><path d="M26 24V8" stroke="#22A06B"/><path d="M21 13L26 8L31 13" stroke="#22A06B"/></svg>
+        <svg viewBox="0 0 52 52" fill="none" stroke="#0B2235" stroke-width="2"><path d="M6 44H46"/><path d="M12 44V34H40V44"/><path d="M18 34V24H34V34"/><path d="M26 24V8" stroke="#156D9D"/><path d="M21 13L26 8L31 13" stroke="#156D9D"/></svg>
         <h3>토목 구조해석</h3><p>장비 기초, 말뚝 기초, GTG · STG · 압축기 진동기초, Pit · 수조 구조물을 해석하고 내진 해석 · 성능평가까지 수행합니다.</p></article>
       <article class="svc rv"><span class="no">02</span>
-        <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M8 46V8M44 46V8M8 16H44M8 30H44"/><path d="M8 16L44 30" stroke="#22A06B"/><path d="M4 46H12M40 46H48"/></svg>
+        <svg viewBox="0 0 52 52" fill="none" stroke="#0B2235" stroke-width="2"><path d="M8 46V8M44 46V8M8 16H44M8 30H44"/><path d="M8 16L44 30" stroke="#156D9D"/><path d="M4 46H12M40 46H48"/></svg>
         <h3>철골 구조해석</h3><p>파이프랙, 모듈 구조물, 플랫폼을 해석하고 Base Plate · 앵커볼트 · 접합부를 상세하게 검토합니다. 모듈 운송 · 인양 검토도 수행합니다.</p></article>
       <article class="svc rv"><span class="no">03</span>
-        <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M4 18H48"/><path d="M4 28H48M4 38H48" stroke-dasharray="3 4"/><path d="M20 8H32V18H20Z" fill="#22A06B" stroke="#22A06B"/><path d="M26 22V46M22 42L26 46L30 42"/></svg>
+        <svg viewBox="0 0 52 52" fill="none" stroke="#0B2235" stroke-width="2"><path d="M4 18H48"/><path d="M4 28H48M4 38H48" stroke-dasharray="3 4"/><path d="M20 8H32V18H20Z" fill="#156D9D" stroke="#156D9D"/><path d="M26 22V46M22 42L26 46L30 42"/></svg>
         <h3>지반 해석</h3><p>지반조사 자료를 바탕으로 지지력과 침하를 검토하고, Site Grading과 배수 계획을 지원합니다.</p></article>
       <article class="svc rv"><span class="no">04</span>
-        <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M8 6H36L44 14V46H8Z"/><path d="M36 6V14H44"/><path d="M14 24H38M14 32H38M14 40H28"/><path d="M14 16H26" stroke="#22A06B"/></svg>
+        <svg viewBox="0 0 52 52" fill="none" stroke="#0B2235" stroke-width="2"><path d="M8 6H36L44 14V46H8Z"/><path d="M36 6V14H44"/><path d="M14 24H38M14 32H38M14 40H28"/><path d="M14 16H26" stroke="#156D9D"/></svg>
         <h3>도면 작성</h3><p>기초 · 철골 설계도와 상세도, 철골 Shop Drawing(MARVEL), 철근 상세도(ALLPLAN)를 작성하고 발주처 코멘트에 맞춰 빠르게 개정합니다.</p></article>
       <article class="svc rv"><span class="no">05</span>
-        <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M10 6H42V46H10Z"/><path d="M16 12H36V20H16Z" stroke="#22A06B"/><path d="M16 28H20M24 28H28M32 28H36M16 34H20M24 34H28M32 34H36M16 40H20M24 40H28M32 40H36"/></svg>
+        <svg viewBox="0 0 52 52" fill="none" stroke="#0B2235" stroke-width="2"><path d="M10 6H42V46H10Z"/><path d="M16 12H36V20H16Z" stroke="#156D9D"/><path d="M16 28H20M24 28H28M32 28H36M16 34H20M24 34H28M32 34H36M16 40H20M24 40H28M32 40H36"/></svg>
         <h3>물량 산출</h3><p>입찰과 상세설계 단계에서 콘크리트 · 철근 · 철골 물량을 산출하고 근거와 함께 제출합니다.</p></article>
       <article class="svc rv"><span class="no">06</span>
-        <svg viewBox="0 0 52 52" fill="none" stroke="#0E1A15" stroke-width="2"><path d="M26 6L44 16V36L26 46L8 36V16Z"/><path d="M8 16L26 26L44 16M26 26V46"/><path d="M26 26L44 16" stroke="#22A06B"/></svg>
+        <svg viewBox="0 0 52 52" fill="none" stroke="#0B2235" stroke-width="2"><path d="M26 6L44 16V36L26 46L8 36V16Z"/><path d="M8 16L26 26L44 16M26 26V46"/><path d="M26 26L44 16" stroke="#156D9D"/></svg>
         <h3>3D Modeling</h3><p>PDMS · E3D · SP3D · Tekla로 토목 · 철골 3D 모델을 구축해 배관 · 기계와의 간섭을 미리 확인하고 협업을 돕습니다.</p></article>
     </div>
   </div>
@@ -544,11 +605,11 @@ button{font:inherit;cursor:pointer}
         <div class="bd"><h3>발전 플랜트</h3><p class="tags">복합화력 · SMR · 원전</p><p>복합화력(CCGT) · 열병합 발전소의 GTG · STG 진동기초와 구조물, SMR(소형 모듈 원전)과 원전 구조물을 설계합니다.</p></div>
       </article>
       <article class="sector rv">
-        <div class="pic"><span>PETROCHEMICAL</span><img src="img/petro.jpg" alt="프리캐스트 콘크리트 파이프랙 시공 현장"></div>
+        <div class="pic slides" data-slides><span>PETROCHEMICAL</span><img class="on" src="img/petro.jpg" alt="프리캐스트 콘크리트(PC) 파이프랙 시공 현장" data-cap="PC 파이프랙"><img src="img/sector/module-2.jpg" alt="모듈 구조물 3D 모델" data-cap="Onshore 모듈"><img src="img/sector/module-1.jpg" alt="Offshore 모듈 (FPSO)" data-cap="Offshore 모듈 (FPSO)"><b class="sl-cap">PC 파이프랙</b><em class="sl-dots"><i class="on"></i><i></i><i></i></em></div>
         <div class="bd"><h3>화공 플랜트</h3><p class="tags">Module · PC</p><p>정유 · 석유화학 설비의 모듈 구조물(Module)과 프리캐스트 콘크리트(PC) 파이프랙, 장비 기초를 설계합니다.</p></div>
       </article>
       <article class="sector rv">
-        <div class="pic"><span>GAS</span><img src="img/gas.jpg" alt="LNG 설비 철골 구조 3D 모델"></div>
+        <div class="pic slides" data-slides><span>GAS</span><img class="on" src="img/sector/gas-hub.jpg" alt="LNG · 수소 에너지 터미널 조감도" data-cap="LNG · 수소 터미널"><img src="img/gas.jpg" alt="LNG 설비 철골 구조 3D 모델" data-cap="LNG 설비 3D 모델"><b class="sl-cap">LNG · 수소 터미널</b><em class="sl-dots"><i class="on"></i><i></i></em></div>
         <div class="bd"><h3>GAS 플랜트</h3><p class="tags">LNG · 수전해</p><p>LNG 터미널과 저장 탱크 기초, 수전해(그린수소) 설비의 토목 · 철골 구조물을 설계합니다.</p></div>
       </article>
     </div>
@@ -614,7 +675,7 @@ button{font:inherit;cursor:pointer}
           <button class="tool on" role="tab" aria-selected="true" data-tool="0"><span>01</span><div><b>iCAS · One Stop Solution</b><small>기초 구조해석 · 설계 · 물량산출 · 도면작성 · 3D CAD(E3D, S3D) 파일 생성</small></div></button>
           <button class="tool" role="tab" aria-selected="false" data-tool="1"><span>02</span><div><b>물량산출</b><small>기초 콘크리트 · 철근 BOM 자동 산출과 엑셀 출력, STAAD.Pro 연동 철골 물량 집계</small></div></button>
           <button class="tool" role="tab" aria-selected="false" data-tool="2"><span>03</span><div><b>Base Plate 및 앵커볼트 설계 자동화 (Web)</b><small>FEM 판 해석으로 지압 · 판 휨 · 리브 · 앵커를 검토하고 계산서를 자동 생성</small></div></button>
-          <button class="tool" role="tab" aria-selected="false" data-tool="3"><span>04</span><div><b>진동기초 해석 및 설계 자동화</b><small>GTG · STG · 압축기 진동기초의 정적 · 동적 해석과 설계</small></div></button>
+          <button class="tool" role="tab" aria-selected="false" data-tool="3"><span>04</span><div><b>진동기초 해석 및 설계 자동화</b><small>GTG · STG · 압축기 진동기초의 정적 · 동적 해석과 설계, 수화열 · 시공단계 해석</small></div></button>
           <button class="tool" role="tab" aria-selected="false" data-tool="4"><span>05</span><div><b>기계 Wind and Seismic 계산 (Web)</b><small>KDS 41 12 00 풍하중, KDS 41 17 00 · KGS GC 203 지진하중을 장비별로 자동 계산</small></div></button>
         </div>
         <div class="auto-gain">
@@ -664,6 +725,31 @@ button{font:inherit;cursor:pointer}
   </div>
 </section>
 
+<!-- ───────── CERTIFICATIONS ───────── -->
+<section class="certs" id="certs">
+  <div class="wrap">
+    <div class="sec-head rv"><p class="en">CERTIFICATIONS</p><h2>인증 · 등록 현황</h2><span class="slash"></span>
+      <p class="desc">사업 등록, 엔지니어링 등록, 품질경영 인증과 기업 인증 현황입니다. 이미지를 누르면 크게 볼 수 있습니다.</p></div>
+    <div class="cert-grid">
+      <button class="cert rv" type="button" data-cert="0"><span class="c-img"><img src="img/cert/biz.jpg" alt="사업자등록증" loading="lazy"></span><b>사업자등록증</b><small>Certificate of Business Registration</small></button>
+      <button class="cert rv" type="button" data-cert="1"><span class="c-img"><img src="img/cert/ce.jpg" alt="건설엔지니어링업 등록증" loading="lazy"></span><b>건설엔지니어링업 등록증</b><small>서울특별시 · 2016</small></button>
+      <button class="cert rv" type="button" data-cert="2"><span class="c-img"><img src="img/cert/eng.jpg" alt="엔지니어링사업자 신고증" loading="lazy"></span><b>엔지니어링사업자 신고증</b><small>한국엔지니어링협회 · 2014</small></button>
+      <button class="cert rv" type="button" data-cert="3"><span class="c-img"><img src="img/cert/iso.jpg" alt="ISO 9001:2015 품질경영시스템" loading="lazy"></span><b>ISO 9001:2015 품질경영시스템</b><small>KS Q ISO 9001:2015</small></button>
+      <button class="cert rv" type="button" data-cert="4"><span class="c-img"><img src="img/cert/rnd.jpg" alt="기업부설연구소 인정서" loading="lazy"></span><b>기업부설연구소 인정서</b><small>한국산업기술진흥협회 · 2012</small></button>
+      <button class="cert rv" type="button" data-cert="5"><span class="c-img"><img src="img/cert/venture.jpg" alt="벤처기업 확인서" loading="lazy"></span><b>벤처기업 확인서</b><small>벤처기업확인기관</small></button>
+      <button class="cert rv" type="button" data-cert="6"><span class="c-img"><img src="img/cert/innobiz.jpg" alt="Inno-Biz 확인서" loading="lazy"></span><b>Inno-Biz 확인서</b><small>기술혁신형 중소기업</small></button>
+      <button class="cert rv" type="button" data-cert="7"><span class="c-img"><img src="img/cert/sme.jpg" alt="중소기업 확인서" loading="lazy"></span><b>중소기업 확인서</b><small>중소벤처기업부</small></button>
+      <button class="cert rv" type="button" data-cert="8"><span class="c-img"><img src="img/cert/icas.jpg" alt="서비스표 등록증 (iCAS)" loading="lazy"></span><b>서비스표 등록증 (iCAS)</b><small>특허청 · 2016</small></button>
+    </div>
+  </div>
+</section>
+<dialog class="lightbox" id="lightbox" aria-label="인증서 크게 보기">
+  <button type="button" class="lb-close" id="lbClose" aria-label="닫기">×</button>
+  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="이전">←</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="다음">→</button>
+</dialog>
+
 <!-- ───────── CONTACT ───────── -->
 <section class="contact" id="contact">
   <div class="wrap">
@@ -685,7 +771,7 @@ button{font:inherit;cursor:pointer}
       <img class="logo-img" src="img/logo-white.png" alt="STRUTech C/A System &amp; Engineering">
     </a>
     <div>
-      <ul class="f-links"><li><a href="#intro">회사소개</a></li><li><a href="#services">사업분야</a></li><li><a href="#sectors">플랜트 분야</a></li><li><a href="#automation">설계 자동화</a></li><li><a href="#" class="bold">개인정보처리방침</a></li></ul>
+      <ul class="f-links"><li><a href="#intro">회사소개</a></li><li><a href="#services">사업분야</a></li><li><a href="#sectors">플랜트 분야</a></li><li><a href="#automation">설계 자동화</a></li><li><a href="#certs">인증 현황</a></li><li><a href="#" class="bold">개인정보처리방침</a></li></ul>
       <ul class="f-links"><li><a href="#">이메일무단수집거부</a></li><li><a href="#contact">문의하기</a></li><li><a href="#ci">CI 다운로드</a></li></ul>
       <p class="f-info">
         <span class="ln">대표이사 최종범</span><span class="sep">|</span><span class="ln">대표전화 02-2082-7791, 010-7700-6885</span><span class="sep">|</span><span class="ln">이메일 jbchoe@stru-tech.com</span><br>
@@ -695,7 +781,7 @@ button{font:inherit;cursor:pointer}
     </div>
     <div class="f-right">
       <label class="sr" for="jump">바로가기</label>
-      <select id="jump"><option value="">바로가기</option><option value="#services">사업분야</option><option value="#sectors">플랜트 분야</option><option value="#automation">설계 자동화</option><option value="#contact">문의하기</option></select>
+      <select id="jump"><option value="">바로가기</option><option value="#services">사업분야</option><option value="#sectors">플랜트 분야</option><option value="#automation">설계 자동화</option><option value="#certs">인증 현황</option><option value="#contact">문의하기</option></select>
       <button class="top" type="button" id="toTop" aria-label="맨 위로">TOP</button>
     </div>
   </div>
@@ -748,7 +834,7 @@ button{font:inherit;cursor:pointer}
     {t:'iCAS · One Stop Solution',i:[['icas-1','iCAS 메인 화면 · 작업 트리와 3D 모델']]},
     {t:'물량산출',i:[['bom-1','기초 물량 산출 · 콘크리트 · 철근 BOM과 엑셀 출력'],['bom-2','철골 물량 산출 · STAAD.Pro Steel Take Off 자동 연동']]},
     {t:'Base Plate 및 앵커볼트 설계 자동화 (Web)',i:[['bp-1','재료 물성 입력'],['bp-2','앵커볼트 종류 · 규격 설정'],['bp-3','기둥 배치(Structure Geometry) 입력'],['bp-4','페디스털 · 베이스플레이트 3D 모델'],['bp-5','웹 기반 Base Plate FEM 설계 검토']]},
-    {t:'진동기초 해석 및 설계 자동화',i:[['vib-1','진동기초 3D 모델과 작업 트리'],['vib-2','동적 하중(Unbalanced Force) 입력']]},
+    {t:'진동기초 해석 및 설계 자동화',i:[['vib-1','진동기초 3D 모델과 작업 트리'],['vib-2','동적 하중(Unbalanced Force) 입력'],['vib-3','GTG 기초 수화열 해석 (MIDAS/Civil)'],['vib-4','STG 테이블탑 기초 수화열 · 시공단계 해석 (MIDAS/Civil)']]},
     {t:'기계 Wind and Seismic 계산 (Web)',i:[['ws-1','풍하중 계산 · KDS 41 12 00:2022'],['ws-2','지진하중 계산 · KDS 41 17 00:2022']]}
   ];
   const toolBtns=[...document.querySelectorAll('.tool')];
@@ -768,6 +854,25 @@ button{font:inherit;cursor:pointer}
   vNext.onclick=()=>{const n=TOOLS[tool].i.length;shot=(shot+1)%n;show()};
   TOOLS.forEach(T=>T.i.forEach(I=>{const im=new Image();im.src=src(I[0])}));
   show();
+
+  // 화공 플랜트 사진 슬라이드
+  document.querySelectorAll('[data-slides]').forEach(box=>{
+    const imgs=[...box.querySelectorAll('img')],dots=[...box.querySelectorAll('.sl-dots i')],cap=box.querySelector('.sl-cap');
+    let k=0;
+    const go=n=>{k=n;imgs.forEach((im,i)=>im.classList.toggle('on',i===k));dots.forEach((d,i)=>d.classList.toggle('on',i===k));cap.textContent=imgs[k].dataset.cap};
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>go((k+1)%imgs.length),3500);
+  });
+
+  // 인증서 크게 보기
+  const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+  const certs=[...document.querySelectorAll('.cert')];let ci=0;
+  const openCert=n=>{ci=(n+certs.length)%certs.length;const im=certs[ci].querySelector('img');lbImg.src=im.src;lbImg.alt=im.alt;lbCap.textContent=certs[ci].querySelector('b').textContent;if(!lb.open)lb.showModal()};
+  certs.forEach((c,n)=>c.addEventListener('click',()=>openCert(n)));
+  document.getElementById('lbPrev').onclick=()=>openCert(ci-1);
+  document.getElementById('lbNext').onclick=()=>openCert(ci+1);
+  document.getElementById('lbClose').onclick=()=>lb.close();
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+  lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')openCert(ci-1);if(e.key==='ArrowRight')openCert(ci+1)});
   document.getElementById('jump').onchange=e=>{if(e.target.value)location.hash=e.target.value;e.target.value=''};
   document.getElementById('toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 })();

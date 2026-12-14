@@ -22,9 +22,11 @@ PC와 휴대폰 화면 모두 대응합니다 (1024px·640px 이하에서 배치
 | `img/intro.jpg` | 회사 개요 |
 | `img/facts.jpg` | 숫자로 보는 STRUTech 배경 (모듈 제작장) |
 | `img/power.jpg` | 발전 플랜트 |
-| `img/petro.jpg` | 화공 플랜트 (PC 파이프랙) |
-| `img/gas.jpg` | GAS 플랜트 (LNG 3D 모델) |
+| `img/petro.jpg` | 화공 플랜트 첫 사진 (PC 파이프랙) |
+| `img/gas.jpg` | GAS 플랜트 두 번째 사진 (LNG 3D 모델) |
 | `img/logo.png` · `img/logo-white.png` · `img/symbol.png` | 회사 로고 · 심볼마크 |
+| `img/sector/` | 화공(모듈) · GAS 플랜트 슬라이드 사진 |
+| `img/cert/` | 인증 · 등록 현황 (9건) |
 | `img/auto/` | 설계 자동화 프로그램 화면 (iCAS, 물량산출, Base Plate, 진동기초, Wind · Seismic) |
 
 ## 남은 작업
