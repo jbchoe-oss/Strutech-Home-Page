@@ -119,21 +119,21 @@ button{font:inherit;cursor:pointer}
 .intro-txt p.b{margin:0 0 14px;font-size:18px;line-height:28px;color:var(--body)}
 
 /* ───────── 3. KEY FACTS ───────── */
-.facts{background:var(--ink2) url(img/facts.jpg) center/cover no-repeat;color:#fff;position:relative;overflow:hidden}
-.facts::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(11,34,53,.9),rgba(13,78,110,.82) 55%,rgba(21,109,157,.78))}
+.facts{background:#fff;color:var(--body);position:relative;overflow:hidden}
+.facts::before{content:none}
 .facts>*{position:relative}
 .facts-a{min-height:740px;padding-bottom:60px}
 .icons{display:grid;grid-template-columns:repeat(4,201px);gap:29px;justify-content:center;text-align:center}
 .icon-item .ico{height:115px;display:flex;align-items:center;justify-content:center}
-.icon-item .ico svg{width:80px;height:80px}
-.icon-item h3{margin:8px 0 10px;font-size:22px;font-weight:800;color:var(--glow)}
-.icon-item p{margin:0;font-size:22px;font-weight:600;line-height:1.45;color:#fff}
-.basis{text-align:right;font-size:18px;color:rgba(255,255,255,.75);margin:50px 0 0}
-.facts-b{min-height:335px;padding:80px 0 50px;border-top:1px solid rgba(255,255,255,.12)}
+.icon-item .ico svg{width:80px;height:80px;stroke:var(--ink)}
+.icon-item h3{margin:8px 0 10px;font-size:22px;font-weight:800;color:var(--brand-dk)}
+.icon-item p{margin:0;font-size:22px;font-weight:600;line-height:1.45;color:var(--title)}
+.basis{text-align:right;font-size:18px;color:var(--body);margin:50px 0 0}
+.facts-b{min-height:335px;padding:80px 0 50px;border-top:1px solid var(--line)}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
-.num-item+.num-item{border-left:1px solid rgba(255,255,255,.12)}
-.pill{display:inline-flex;align-items:center;justify-content:center;min-width:100px;height:37px;padding:0 16px;border:1px solid #fff;border-radius:40px;font-size:18px;color:#fff;margin-bottom:20px}
-.big{font-family:var(--en);font-size:80px;font-weight:600;line-height:1;color:#fff}
+.num-item+.num-item{border-left:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-width:100px;height:37px;padding:0 16px;border:1px solid var(--brand-dk);border-radius:40px;font-size:18px;color:var(--brand-dk);margin-bottom:20px}
+.big{font-family:var(--en);font-size:80px;font-weight:600;line-height:1;color:var(--brand-dk)}
 .big small{font-family:'Noto Sans KR',sans-serif;font-size:31px;font-weight:600;margin-left:4px}
 
 /* ───────── SERVICES ───────── */
@@ -404,6 +404,13 @@ button{font:inherit;cursor:pointer}
   .f-info .sep{display:none}
   .f-info .ln{display:block}
 }
+.hero{height:auto;min-height:570px;display:grid;align-items:center;padding:110px 0}
+.hero .txt{padding-top:0;min-width:0;word-break:keep-all;text-wrap:balance}
+.hero .sub + .sub{margin-top:10px}
+@media(max-width:760px){
+  .hero{min-height:460px;padding:100px 0 84px}
+  .hero h1{font-size:min(32px,7.6vw)}
+}
 </style>
 </head>
 <body>
@@ -497,8 +504,10 @@ button{font:inherit;cursor:pointer}
   <div class="bg" aria-hidden="true"></div>
   <div class="txt wrap">
     <p class="eyebrow">STRUCTURE × TECHNOLOGY</p>
-    <h1>구조를 읽고, 기술로 답합니다</h1>
-    <p class="sub">발전(복합화력 · SMR · 원전) · 화공(Module · PC) · GAS(LNG · 수전해)<br>플랜트 토목 · 철골 분야 최적 설계 파트너, 스트루테크날로지</p>
+    <h1>실전 경험으로 검증하고, 미래 기술로 답합니다</h1>
+    <p class="sub">국내외 플랜트 프로젝트에서 쌓은 기술력을 바탕으로 한 노하우에 AI 기반 설계 자동화를 더해 속도와 정확성을 함께 높입니다.</p>
+    <p class="sub">발전(복합화력 · SMR · 원전 · 태양광) · 화공(Module · PC) · GAS(LNG · 수전해)</p>
+    <p class="sub">플랜트 토목 · 지반 · 철골 설계의 스마트 파트너, 스트루테크날로지</p>
   </div>
 </section>
 <nav class="tabbar" aria-label="섹션 바로가기">
@@ -514,21 +523,21 @@ button{font:inherit;cursor:pointer}
     <div class="intro-body">
       <div class="intro-pic rv" aria-hidden="true">
         <svg class="tri" viewBox="0 0 120 120"><path d="M0 0H120L0 120Z" fill="#156D9D"/></svg>
-        <div class="art"><img src="img/intro.jpg" alt="플랜트 증류탑과 철골 플랫폼"></div>
+        <div class="art"><img src="img/about.webp" alt="정유 · 석유화학 플랜트 전경"></div>
         <span class="cap">COLUMNS · STEEL PLATFORMS</span>
       </div>
       <div class="intro-txt rv">
-        <p class="lead">플랜트를 떠받치는 힘은 눈에 보이지 않습니다. 스트루테크는 그 힘을 <em>정확한 숫자와 도면</em>으로 바꾸는 구조 엔지니어링 회사입니다.</p>
-        <p class="b">2008년 설립 이후 발전(복합화력 · SMR · 원전), 화공(Module · PC), GAS(LNG · 수전해) 플랜트의 장비 기초부터 파이프랙, 모듈 구조물, 철골 플랫폼까지 300건이 넘는 프로젝트를 설계했습니다.</p>
-        <p class="b">해석, 도면, 물량 산출, 3D 모델을 한 팀이 연속해서 다루기 때문에 단계와 단계 사이에서 정보가 빠지지 않습니다.</p>
-        <p class="b">엔지니어가 직접 만든 자동화 도구로 반복 계산을 줄이고, 그렇게 얻은 시간을 검토와 품질에 다시 씁니다.</p>
+        <p class="lead">플랜트 설계의 안전, 품질, 일정은 눈에 잘 보이지 않습니다.<br>스트루테크는 정밀한 구조해석으로 안전을, 정확한 숫자와 도면으로 품질을, 설계 자동화로 일정을 지켜내는 <strong>플랜트 지반 · 토목 · 철골 전문 엔지니어링 회사</strong>입니다.</p>
+        <p class="b"><strong>2008년 설립 이후</strong>, 발전(복합화력 · SMR · 원전 · 태양광), 화공(Module · PC), GAS(LNG · 수전해) 플랜트의 지반, 기초, 파이프랙, 장비 구조물(Equipment Structure) 설계를 수행해 왔습니다. 모듈(Module) 및 PC 공법에 대한 전문 기술력을 바탕으로 입찰, FEED, 상세설계에 이르는 <strong>300건 이상의 프로젝트를 성공적으로 완료</strong>하였습니다.</p>
+        <p class="b">지반 및 구조해석부터 도면, 물량 산출, 3D 모델링까지 <strong>한 팀이 연속해서 수행</strong>합니다. 그래서 품질을 확보하고, 설계를 최적화하고, 일정을 지킬 수 있습니다. 스트루테크는 고객의 성공을 함께 만드는 비즈니스 파트너가 되겠습니다.</p>
+        <p class="b">엔지니어가 직접 개발한 <strong>설계 자동화 도구</strong>에 꾸준히 투자해 반복 계산을 줄이고, 그렇게 얻은 시간을 검토와 품질 향상에 다시 씁니다.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ───────── 3. KEY FACTS ───────── -->
-<section class="facts dark" id="facts">
+<section class="facts" id="facts">
     <div class="facts-a">
     <div class="wrap">
       <div class="sec-head rv"><p class="en">AT A GLANCE</p><h2>숫자로 보는 STRUTech</h2><span class="slash"></span>
@@ -660,7 +669,7 @@ button{font:inherit;cursor:pointer}
         <li><b>한화토탈 ORPU Modular</b><span>UOP · 2017</span></li>
       </ul></article>
     </div>
-    <p class="clients rv"><b>주요 발주처</b> 삼성물산 · GS건설 · 포스코이앤씨 · 두산에너빌리티 · SK에코플랜트 · HD현대중공업 · 한화 · 현대건설 · 삼성E&amp;A · UOP</p>
+    <p class="clients rv"><b>주요 발주처</b> 삼성물산 · GS건설 · 포스코이앤씨 · 두산에너빌리티 · SK에코플랜트 · HD현대중공업 · 한화 · 현대건설 · 현대엔지니어링 · 삼성E&amp;A · UOP</p>
   </div>
 </section>
 
